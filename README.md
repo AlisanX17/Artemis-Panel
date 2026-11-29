@@ -1,36 +1,17 @@
 # Artemis Panel
 
-A standalone, early-stage visual shell for Artemis Panel.
+Artemis Panel is a customized derivative project based on [PasarGuard](https://github.com/PasarGuard/panel).
 
-## Current scope
+This repository currently imports the upstream application source so the original backend, dashboard, API, database migrations, workers, tests, and deployment files can be reviewed and brought up before Artemis-specific changes are applied.
 
-- Responsive dashboard layout
-- Minimal black, white, and silver themes
-- Browser-persisted theme selection
-- Navigation shell and preview-only dashboard cards
-- No backend or VPN service integration yet
+## Upstream and license
 
-## Run locally
+The upstream PasarGuard project is licensed under GNU Affero General Public License v3.0 (AGPL-3.0). This repository retains the upstream license and copyright notices. Review the license obligations before deploying or distributing modified versions, including the corresponding-source requirements for network users.
 
-This first iteration is static HTML, CSS, and JavaScript. You can open `index.html` directly in a browser, or serve the directory with any static HTTP server.
+- Upstream source: https://github.com/PasarGuard/panel
+- Upstream documentation: https://docs.pasarguard.org/
+- Upstream license: https://www.gnu.org/licenses/agpl-3.0.html
 
-For example, with Python:
+## Artemis customization status
 
-```bash
-python -m http.server 8080
-```
-
-Then open http://localhost:8080.
-
-## Project status
-
-This is a UI prototype for review. All metrics are sample values. User, inbound, node, traffic, authentication, and service-management features are not implemented.
-
-## Upstream and licensing
-
-Artemis is intended to be developed as a customized interface and derivative project based on PasarGuard. The upstream project is licensed under **GNU Affero General Public License v3.0 (AGPL-3.0)**. Retain required copyright and license notices for upstream material, make the corresponding source available as required by AGPL-3.0 when network users interact with a modified version, and review the license obligations before distributing or deploying the derivative.
-
-- Upstream: https://github.com/PasarGuard/panel
-- License: https://www.gnu.org/licenses/agpl-3.0.html
-
-This initial UI shell contains independently authored frontend prototype files and does not yet include the PasarGuard backend or application source.
+The first import is intended to preserve existing upstream functionality. Artemis branding and the white, black, and silver interface will be applied after the imported application is inspected and its supported build process is verified.
