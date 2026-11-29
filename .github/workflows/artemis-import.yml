@@ -31,7 +31,7 @@ jobs:
           cp /tmp/pasarguard/README.md /tmp/UPSTREAM_README.md
           rsync -a --delete \
             --exclude='.git' \
-            --exclude='.github/workflows/artemis-import.yml' \
+            --exclude='.github' \
             /tmp/pasarguard/ ./
           cp /tmp/UPSTREAM_README.md ./UPSTREAM_README.md
           cat > README.md <<'EOF'
