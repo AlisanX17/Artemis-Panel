@@ -154,7 +154,7 @@ EOF
   done
   [[ "$ready" -eq 1 ]] || { docker logs --tail 100 "$CONTAINER_NAME" || true; die "API did not become healthy within 5 minutes."; }
 
-  curl --fail --silent --max-time 10 "http://127.0.0.1:$PORT/" | grep -qi '<html' ||
+  curl --location --fail --silent --max-time 10 "http://127.0.0.1:$PORT/" | grep -qi '<html' ||
     die "API is healthy, but the dashboard root page did not return HTML."
 
   local username password
