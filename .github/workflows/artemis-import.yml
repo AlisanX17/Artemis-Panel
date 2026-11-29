@@ -1,0 +1,64 @@
+name: Import PasarGuard engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/artemis-import.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artemis-upstream-import
+  cancel-in-progress: false
+
+jobs:
+  import-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Artemis repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Import upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/PasarGuard/panel.git /tmp/pasarguard
+          cp /tmp/pasarguard/README.md /tmp/UPSTREAM_README.md
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github/workflows/artemis-import.yml' \
+            /tmp/pasarguard/ ./
+          cp /tmp/UPSTREAM_README.md ./UPSTREAM_README.md
+          cat > README.md <<'EOF'
+          # Artemis Panel
+
+          Artemis Panel is a customized derivative project based on [PasarGuard](https://github.com/PasarGuard/panel).
+
+          This repository currently imports the upstream application source so the original backend, dashboard, API, database migrations, workers, tests, and deployment files can be reviewed and brought up before Artemis-specific changes are applied.
+
+          ## Upstream and license
+
+          The upstream PasarGuard project is licensed under GNU Affero General Public License v3.0 (AGPL-3.0). This repository retains the upstream license and copyright notices. Review the license obligations before deploying or distributing modified versions, including the corresponding-source requirements for network users.
+
+          - Upstream source: https://github.com/PasarGuard/panel
+          - Upstream documentation: https://docs.pasarguard.org/
+          - Upstream license: https://www.gnu.org/licenses/agpl-3.0.html
+
+          ## Artemis customization status
+
+          The first import is intended to preserve existing upstream functionality. Artemis branding and the white, black, and silver interface will be applied after the imported application is inspected and its supported build process is verified.
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No upstream changes to import."
+            exit 0
+          fi
+          git commit -m "Import PasarGuard upstream engine [skip ci]"
+          git push origin HEAD:main
