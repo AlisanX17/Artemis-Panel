@@ -1,0 +1,95 @@
+name: Artemis build and smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artemis-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dashboard dependencies
+        working-directory: dashboard
+        run: bun install --frozen-lockfile
+
+      - name: Build dashboard
+        working-directory: dashboard
+        env:
+          VITE_BASE_API: /
+        run: |
+          bun run build
+          cp build/index.html build/404.html
+          test -s build/index.html
+
+      - name: Build Artemis Docker image
+        run: docker build --tag artemis-panel:ci .
+
+      - name: Start isolated test container
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/artemis-data"
+          docker network create --driver bridge --subnet 172.30.254.0/24 artemis-ci-net
+          docker run -d \
+            --name artemis-ci \
+            --network artemis-ci-net \
+            --ip 172.30.254.2 \
+            -p 127.0.0.1:18000:8000 \
+            -e UVICORN_HOST=172.30.254.2 \
+            -e UVICORN_PORT=8000 \
+            -e SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:////var/lib/pasarguard/artemis-ci.db \
+            -e SUDO_USERNAME=ci-admin \
+            -e SUDO_PASSWORD=CI-only-Temporary-Password-Change-Me \
+            -v "$RUNNER_TEMP/artemis-data:/var/lib/pasarguard" \
+            artemis-panel:ci
+
+      - name: Wait for API health endpoint
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:18000/health; then
+              echo "Artemis health endpoint is responding."
+              exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' artemis-ci 2>/dev/null || true)" != "true" ]; then
+              docker logs artemis-ci
+              exit 1
+            fi
+            sleep 5
+          done
+          docker logs artemis-ci
+          exit 1
+
+      - name: Verify dashboard response
+        run: |
+          set -euo pipefail
+          curl --fail --silent http://127.0.0.1:18000/ > /tmp/artemis-home.html
+          grep -qi '<html' /tmp/artemis-home.html
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs artemis-ci || true
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f artemis-ci || true
+          docker network rm artemis-ci-net || true
