@@ -1,0 +1,40 @@
+services:
+  artemis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: artemis-panel:test
+    container_name: artemis-test
+    restart: unless-stopped
+    env_file:
+      - .env.test
+    environment:
+      UVICORN_HOST: "172.30.254.2"
+      UVICORN_PORT: "8000"
+      SQLALCHEMY_DATABASE_URL: "sqlite+aiosqlite:////var/lib/pasarguard/artemis-test.db"
+      DASHBOARD_PATH: "/dashboard/"
+      VITE_BASE_API: "/"
+      DEBUG: "false"
+      TESTING: "false"
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - ./data:/var/lib/pasarguard
+    networks:
+      artemis-test-net:
+        ipv4_address: 172.30.254.2
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://172.30.254.2:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+
+networks:
+  artemis-test-net:
+    name: artemis-test-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.254.0/24
+          gateway: 172.30.254.1
