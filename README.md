@@ -171,7 +171,7 @@ docker compose -f docker-compose.test.yml ps
 
 Artemis Panel is based on [PasarGuard](https://github.com/PasarGuard/panel). We appreciate the upstream maintainers and contributors, and everyone helping with Artemis development.
 
-Special thanks to [@byamirkheradmand89](https://github.com/byamirkheradmand89) for contributing help to the project.
+Special thanks to [@AmirLabs1796]([https://github.com/AmirLabs1796](https://github.com/AmirLabs1796) for contributing help to the project.
 
 This repository contains upstream-derived code. The upstream project is licensed under **GNU Affero General Public License v3.0 (AGPL-3.0)**. Preserve applicable copyright and license notices, and review the license terms before modifying, deploying, or distributing this software.
 
