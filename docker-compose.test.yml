@@ -17,7 +17,7 @@ services:
       DEBUG: "false"
       TESTING: "false"
     ports:
-      - "127.0.0.1:18000:8000"
+      - "18000:8000"
     volumes:
       - ./data:/var/lib/pasarguard
     networks:
