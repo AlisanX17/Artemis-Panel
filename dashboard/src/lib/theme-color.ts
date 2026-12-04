@@ -16,9 +16,9 @@ export type ThemeCustomization = {
 
 export const DEFAULT_THEME_CUSTOMIZATION: ThemeCustomization = {
   density: 'comfortable',
-  surface: 'subtle',
-  neutral: 'default',
-  baseColor: 'default',
+  surface: 'elevated',
+  neutral: 'true',
+  baseColor: 'gray',
   style: 'vega',
 }
 
