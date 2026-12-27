@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Artemis</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e3a1"/>
+      <stop offset=".48" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#9f6b20"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 9 112 104H16Z" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M64 28 94 91H34Z" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".7"/>
+  <path d="M64 31v58M48 89h32M64 31 48 89M64 31l16 58" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 17c-8 7-8 18 0 25 8-7 8-18 0-25Z" fill="url(#gold)"/>
+  <circle cx="64" cy="31" r="4.5" fill="#fff1c7"/>
+  <circle cx="48" cy="89" r="4" fill="url(#gold)"/>
+  <circle cx="80" cy="89" r="4" fill="url(#gold)"/>
+  <path d="M25 108h78" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+</svg>
