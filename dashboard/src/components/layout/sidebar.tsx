@@ -37,7 +37,7 @@ import {
   Layers,
   LayoutDashboardIcon,
   LayoutTemplate,
-  LifeBuoy,
+  Heart,
   ListTodo,
   Lock,
   Logs,
@@ -387,7 +387,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {
         title: t('supportUs'),
         url: DONATION_URL,
-        icon: LifeBuoy,
+        icon: Heart,
         target: '_blank',
       },
     ],
