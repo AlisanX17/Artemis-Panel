@@ -12,6 +12,7 @@ const lightShared = {
   '--destructive': '0 72% 51%',
   '--destructive-foreground': '0 0% 98%',
   '--card-foreground': 'var(--foreground)',
+  '--artemis-glow': 'var(--primary)',
   '--popover': 'var(--background)',
   '--popover-foreground': 'var(--foreground)',
 }
@@ -20,6 +21,7 @@ const darkShared = {
   '--destructive': '0 72% 51%',
   '--destructive-foreground': '210 40% 98%',
   '--card-foreground': 'var(--foreground)',
+  '--artemis-glow': 'var(--primary)',
   '--popover': 'var(--background)',
   '--popover-foreground': 'var(--foreground)',
 }
@@ -123,40 +125,33 @@ function accentOverlay(name: string, lightPrimary: string, lightFg: string, dark
 }
 
 
-// Rich accent palettes tint the surrounding surfaces as well as the primary controls.
-// The default palette remains untouched; these are optional, user-selectable presets.
-function richPalette(name: string, hue: number, lightPrimary: string, darkPrimary: string): ColorThemeConfig {
-  const palette = basePalette(name, hue, 12, 24, lightPrimary, '0 0% 98%', darkPrimary, `${hue} 35% 10%`)
-  return {
-    name,
-    light: {
-      ...palette.light,
-      '--background': `${hue} 14% 97%`,
-      '--card': `${hue} 16% 99%`,
-      '--secondary': `${hue} 22% 93%`,
-      '--muted': `${hue} 20% 93%`,
-      '--accent': `${hue} 24% 92%`,
-      '--border': `${hue} 18% 84%`,
-      '--input': `${hue} 16% 94%`,
-      '--sidebar-background': `${hue} 17% 94%`,
-      '--sidebar-accent': `${hue} 23% 89%`,
-      '--sidebar-border': `${hue} 18% 84%`,
-    },
-    dark: {
-      ...palette.dark,
-      '--background': `${hue} 22% 10%`,
-      '--card': `${hue} 25% 12%`,
-      '--secondary': `${hue} 28% 17%`,
-      '--muted': `${hue} 25% 15%`,
-      '--accent': `${hue} 30% 18%`,
-      '--border': `${hue} 26% 22%`,
-      '--input': `${hue} 24% 17%`,
-      '--sidebar-background': `${hue} 24% 10%`,
-      '--sidebar-accent': `${hue} 30% 17%`,
-      '--sidebar-border': `${hue} 26% 22%`,
-    },
+function artemisTheme(name: string, h: number, g: number): ColorThemeConfig {
+  const mode = (dark: boolean): Record<string, string> => {
+    const c = (s: number, d: number, l: number, hue = h) => `${hue} ${s}% ${dark ? d : l}%`
+    const primary = c(85, 62, 45)
+    const fg = c(30, 96, 12)
+    const on = dark ? `${h} 60% 8%` : '0 0% 100%'
+    const soft = c(45, 18, 90)
+    const border = c(50, 28, 80)
+    return {
+      '--background': c(45, 7, 96), '--foreground': fg,
+      '--card': c(42, 11, 99), '--input': c(40, 16, 93),
+      '--secondary': soft, '--muted': soft, '--accent': soft,
+      '--secondary-foreground': fg, '--accent-foreground': fg,
+      '--muted-foreground': c(20, 72, 38),
+      '--border': border, '--sidebar-border': border,
+      '--primary': primary, '--primary-foreground': on, '--ring': primary,
+      '--sidebar-background': c(55, 9, 93), '--sidebar-foreground': fg,
+      '--sidebar-primary': primary, '--sidebar-primary-foreground': on, '--sidebar-ring': primary,
+      '--sidebar-accent': c(55, 20, 87), '--sidebar-accent-foreground': fg,
+      '--artemis-glow': c(90, 60, 50, g),
+      '--chart-1': primary, '--chart-2': c(85, 62, 48, g), '--chart-3': c(60, 75, 32),
+      '--chart-4': c(65, 48, 62, g), '--chart-5': c(50, 82, 72),
+    }
   }
+  return { name, light: mode(false), dark: mode(true) }
 }
+
 
 export const baseColors: Record<BaseColor, ColorThemeConfig> = {
   default: basePalette('Neutral', 240, 5, 2, '216 46% 40%', '240 5% 98%', '216 46% 53%', '0 0% 5%'),
@@ -172,10 +167,10 @@ export const baseColors: Record<BaseColor, ColorThemeConfig> = {
 export const accentThemes: Record<ColorTheme, ColorThemeConfig> = {
   inverse: accentOverlay('Inverse', '0 0% 9%', '0 0% 98%', '0 0% 100%', '0 0% 9%', ['0 0% 9%', '0 0% 25%', '0 0% 40%', '0 0% 60%', '0 0% 80%'], ['0 0% 100%', '0 0% 80%', '0 0% 60%', '0 0% 40%', '0 0% 20%']),
   default: { name: 'Default', light: {}, dark: {} },
-  crimson: richPalette('Crimson', 4, '4 78% 48%', '4 80% 62%'),
-  ocean: richPalette('Ocean', 205, '205 82% 42%', '202 88% 62%'),
+  crimson: artemisTheme('Crimson', 352, 18),
+  ocean: artemisTheme('Ocean', 212, 188),
   red: accentOverlay('Red', '0 72.2% 50.6%', '0 86% 97%', '0 72.2% 50.6%', '0 86% 97%', ['0 72% 51%', '15 100% 50%', '30 100% 50%', '45 90% 50%', '0 70% 40%'], ['0 72% 51%', '15 100% 60%', '30 100% 60%', '45 90% 60%', '0 70% 55%']),
-  rose: richPalette('Rose', 338, '338 78% 48%', '338 82% 63%'),
+  rose: artemisTheme('Rose', 338, 315),
   pink: accentOverlay('Pink', '322.1 79.2% 52.4%', '327 73% 97%', '322.1 79.2% 56%', '327 73% 97%', ['322 79% 52%', '340 82% 52%', '350 80% 58%', '10 80% 55%', '322 70% 42%'], ['322 79% 56%', '340 82% 62%', '350 80% 66%', '10 80% 62%', '322 70% 55%']),
   orange: accentOverlay('Orange', '24.6 95% 53.1%', '60 9% 98%', '20.5 90.2% 48.2%', '60 9% 98%', ['25 95% 53%', '15 100% 50%', '35 100% 50%', '45 100% 50%', '20 90% 42%'], ['21 90% 48%', '15 100% 60%', '35 100% 60%', '45 100% 60%', '20 90% 55%']),
   amber: accentOverlay('Amber', '37.7 92.1% 50.2%', '26 83% 14%', '37.7 92.1% 50.2%', '26 83% 14%', ['38 92% 50%', '24 95% 53%', '15 90% 50%', '48 96% 53%', '38 80% 40%'], ['38 92% 50%', '24 95% 60%', '15 90% 58%', '48 96% 60%', '38 80% 55%']),
@@ -185,7 +180,7 @@ export const accentThemes: Record<ColorTheme, ColorThemeConfig> = {
   cyan: accentOverlay('Cyan', '189 94% 43%', '185 80% 96%', '189 94% 48%', '185 80% 96%', ['189 94% 43%', '200 90% 48%', '220 80% 52%', '170 80% 40%', '189 80% 34%'], ['189 94% 48%', '200 90% 58%', '220 80% 62%', '170 80% 50%', '189 80% 45%']),
   blue: accentOverlay('Blue', '221.2 83.2% 53.3%', '210 40% 98%', '217.2 91.2% 59.8%', '222 47% 11%', ['221 83% 53%', '200 100% 50%', '180 90% 45%', '240 80% 55%', '221 70% 42%'], ['217 91% 60%', '200 100% 60%', '180 90% 55%', '240 80% 62%', '217 70% 50%']),
   indigo: accentOverlay('Indigo', '239 84% 57%', '226 100% 97%', '234 89% 64%', '226 100% 97%', ['239 84% 57%', '250 80% 55%', '260 70% 50%', '220 80% 55%', '239 70% 45%'], ['234 89% 64%', '250 80% 62%', '260 70% 58%', '220 80% 62%', '234 70% 52%']),
-  violet: richPalette('Violet', 267, '267 76% 55%', '267 82% 66%'),
+  violet: artemisTheme('Violet', 265, 295),
 }
 
 export const baseColorOrder: BaseColor[] = ['default', 'zinc', 'slate', 'stone', 'gray', 'mauve', 'olive', 'mist']
