@@ -414,7 +414,7 @@ export const Login: FC = () => {
         <div className="flex w-full items-center justify-center">
               <div className="mt-6 w-full max-w-85">
             <div className="flex flex-col items-center gap-2">
-              <img src={resolvedTheme === 'dark' ? '/statics/favicon/artemis-logo.jpg' : '/statics/favicon/artemis-logo.jpg'} alt="Artemis" className="h-20 w-20 object-contain" />
+              <img src={resolvedTheme === 'dark' ? '/statics/favicon/artemis-logo.png' : '/statics/favicon/artemis-logo.png'} alt="Artemis" className="h-20 w-20 object-contain" />
               <span className="text-2xl font-semibold">{view === 'login' ? t('login.loginYourAccount') : t('setup.ownerAccess', { defaultValue: 'Owner access' })}</span>
               <span className="text-center text-muted-foreground">
                 {view === 'login'
