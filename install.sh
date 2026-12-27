@@ -154,8 +154,14 @@ EOF
   done
   [[ "$ready" -eq 1 ]] || { docker logs --tail 100 "$CONTAINER_NAME" || true; die "API did not become healthy within 5 minutes."; }
 
-  curl --location --fail --silent --max-time 10 "http://127.0.0.1:$PORT/" | grep -qi '<html' ||
+  local dashboard_check
+  dashboard_check="$(mktemp)"
+  if ! curl --location --fail --silent --max-time 10 "http://127.0.0.1:$PORT/" -o "$dashboard_check" ||
+     ! grep -qi '<html' "$dashboard_check"; then
+    rm -f "$dashboard_check"
     die "API is healthy, but the dashboard root page did not return HTML."
+  fi
+  rm -f "$dashboard_check"
 
   local username password
   username="$(sed -n 's/^SUDO_USERNAME=//p' .env.test | tail -n1)"
