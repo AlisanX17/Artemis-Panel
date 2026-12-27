@@ -1,11 +1,10 @@
-import { REPO_URL } from '@/constants/Project'
 import { FC } from 'react'
 
 const FooterContent = () => {
   return (
     <p className="text-muted-foreground inline-block flex-grow text-center text-xs">
       Made with ❤️ by &nbsp;
-      <a className="text-primary hover:underline" href={REPO_URL}>
+      <a className="text-primary hover:underline" href="https://github.com/AlisanX17" target="_blank" rel="noopener noreferrer">
         PasarGuard
       </a>{' '}
       Team
