@@ -3,9 +3,9 @@
   "short_name": "Artemis",
   "icons": [
     {
-      "src": "/statics/favicon/artemis-mark.svg",
+      "src": "/statics/favicon/artemis-logo.jpg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/jpeg"
     }
   ],
   "theme_color": "#1b1b1d",
