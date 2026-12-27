@@ -3,7 +3,7 @@
   "short_name": "Artemis",
   "icons": [
     {
-      "src": "/statics/favicon/artemis-logo.png",
+      "src": "/statics/favicon/artemis-logo.png?v=2",
       "sizes": "128x128",
       "type": "image/png"
     }
