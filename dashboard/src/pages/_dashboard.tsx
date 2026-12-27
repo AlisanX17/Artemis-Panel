@@ -9,7 +9,8 @@ import TopbarAd from '@/components/common/topbar-ad'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { getCurrentAdmin } from '@/service/api'
 import { isAuthenticationError } from '@/utils/error-utils'
-import { Outlet } from 'react-router'
+import { useLayoutEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
 import { CommandPalette } from '@/components/layout/command-palette'
 
 export const clientLoader = async (): Promise<any> => {
@@ -26,6 +27,14 @@ export const clientLoader = async (): Promise<any> => {
 }
 
 export default function DashboardLayout() {
+  const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    document.documentElement.dataset.section = pathname.split('/')[1] || 'dashboard'
+    return () => {
+      delete document.documentElement.dataset.section
+    }
+  }, [pathname])
+
   return (
     <SidebarProvider>
       <RouteGuard>
