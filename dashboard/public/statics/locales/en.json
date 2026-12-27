@@ -2586,7 +2586,9 @@
     "pink": "Pink",
     "previewBadge": "Live",
     "previewCard": "Secondary",
-    "previewMuted": "Usage"
+    "previewMuted": "Usage",
+    "crimson": "Crimson",
+    "ocean": "Ocean"
   },
   "coreConfigModal": {
     "addConfig": "Create Core Configuration",

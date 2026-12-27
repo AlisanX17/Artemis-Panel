@@ -1,5 +1,5 @@
 export type BaseColor = 'default' | 'zinc' | 'slate' | 'stone' | 'gray' | 'mauve' | 'olive' | 'mist'
-export type ColorTheme = 'default' | 'inverse' | 'red' | 'rose' | 'pink' | 'orange' | 'amber' | 'yellow' | 'green' | 'teal' | 'cyan' | 'blue' | 'indigo' | 'violet'
+export type ColorTheme = 'default' | 'inverse' | 'red' | 'crimson' | 'rose' | 'pink' | 'orange' | 'amber' | 'yellow' | 'green' | 'teal' | 'cyan' | 'blue' | 'ocean' | 'indigo' | 'violet'
 export type ThemeStyle = 'vega' | 'nova' | 'maia' | 'lyra'
 
 export type ColorThemeConfig = {
@@ -122,6 +122,42 @@ function accentOverlay(name: string, lightPrimary: string, lightFg: string, dark
   }
 }
 
+
+// Rich accent palettes tint the surrounding surfaces as well as the primary controls.
+// The default palette remains untouched; these are optional, user-selectable presets.
+function richPalette(name: string, hue: number, lightPrimary: string, darkPrimary: string): ColorThemeConfig {
+  const palette = basePalette(name, hue, 12, 24, lightPrimary, '0 0% 98%', darkPrimary, `${hue} 35% 10%`)
+  return {
+    name,
+    light: {
+      ...palette.light,
+      '--background': `${hue} 14% 97%`,
+      '--card': `${hue} 16% 99%`,
+      '--secondary': `${hue} 22% 93%`,
+      '--muted': `${hue} 20% 93%`,
+      '--accent': `${hue} 24% 92%`,
+      '--border': `${hue} 18% 84%`,
+      '--input': `${hue} 16% 94%`,
+      '--sidebar-background': `${hue} 17% 94%`,
+      '--sidebar-accent': `${hue} 23% 89%`,
+      '--sidebar-border': `${hue} 18% 84%`,
+    },
+    dark: {
+      ...palette.dark,
+      '--background': `${hue} 22% 10%`,
+      '--card': `${hue} 25% 12%`,
+      '--secondary': `${hue} 28% 17%`,
+      '--muted': `${hue} 25% 15%`,
+      '--accent': `${hue} 30% 18%`,
+      '--border': `${hue} 26% 22%`,
+      '--input': `${hue} 24% 17%`,
+      '--sidebar-background': `${hue} 24% 10%`,
+      '--sidebar-accent': `${hue} 30% 17%`,
+      '--sidebar-border': `${hue} 26% 22%`,
+    },
+  }
+}
+
 export const baseColors: Record<BaseColor, ColorThemeConfig> = {
   default: basePalette('Neutral', 240, 5, 2, '216 46% 40%', '240 5% 98%', '216 46% 53%', '0 0% 5%'),
   zinc: basePalette('Zinc', 240, 6, 3, '240 6% 10%', '0 0% 98%', '0 0% 98%', '240 6% 10%'),
@@ -136,8 +172,10 @@ export const baseColors: Record<BaseColor, ColorThemeConfig> = {
 export const accentThemes: Record<ColorTheme, ColorThemeConfig> = {
   inverse: accentOverlay('Inverse', '0 0% 9%', '0 0% 98%', '0 0% 100%', '0 0% 9%', ['0 0% 9%', '0 0% 25%', '0 0% 40%', '0 0% 60%', '0 0% 80%'], ['0 0% 100%', '0 0% 80%', '0 0% 60%', '0 0% 40%', '0 0% 20%']),
   default: { name: 'Default', light: {}, dark: {} },
+  crimson: richPalette('Crimson', 4, '4 78% 48%', '4 80% 62%'),
+  ocean: richPalette('Ocean', 205, '205 82% 42%', '202 88% 62%'),
   red: accentOverlay('Red', '0 72.2% 50.6%', '0 86% 97%', '0 72.2% 50.6%', '0 86% 97%', ['0 72% 51%', '15 100% 50%', '30 100% 50%', '45 90% 50%', '0 70% 40%'], ['0 72% 51%', '15 100% 60%', '30 100% 60%', '45 90% 60%', '0 70% 55%']),
-  rose: accentOverlay('Rose', '346.8 77.2% 49.8%', '356 100% 97%', '346.8 77.2% 49.8%', '356 100% 97%', ['347 77% 50%', '330 100% 50%', '315 90% 50%', '300 80% 50%', '347 70% 40%'], ['347 77% 50%', '330 100% 60%', '315 90% 60%', '300 80% 60%', '347 70% 55%']),
+  rose: richPalette('Rose', 338, '338 78% 48%', '338 82% 63%'),
   pink: accentOverlay('Pink', '322.1 79.2% 52.4%', '327 73% 97%', '322.1 79.2% 56%', '327 73% 97%', ['322 79% 52%', '340 82% 52%', '350 80% 58%', '10 80% 55%', '322 70% 42%'], ['322 79% 56%', '340 82% 62%', '350 80% 66%', '10 80% 62%', '322 70% 55%']),
   orange: accentOverlay('Orange', '24.6 95% 53.1%', '60 9% 98%', '20.5 90.2% 48.2%', '60 9% 98%', ['25 95% 53%', '15 100% 50%', '35 100% 50%', '45 100% 50%', '20 90% 42%'], ['21 90% 48%', '15 100% 60%', '35 100% 60%', '45 100% 60%', '20 90% 55%']),
   amber: accentOverlay('Amber', '37.7 92.1% 50.2%', '26 83% 14%', '37.7 92.1% 50.2%', '26 83% 14%', ['38 92% 50%', '24 95% 53%', '15 90% 50%', '48 96% 53%', '38 80% 40%'], ['38 92% 50%', '24 95% 60%', '15 90% 58%', '48 96% 60%', '38 80% 55%']),
@@ -147,11 +185,11 @@ export const accentThemes: Record<ColorTheme, ColorThemeConfig> = {
   cyan: accentOverlay('Cyan', '189 94% 43%', '185 80% 96%', '189 94% 48%', '185 80% 96%', ['189 94% 43%', '200 90% 48%', '220 80% 52%', '170 80% 40%', '189 80% 34%'], ['189 94% 48%', '200 90% 58%', '220 80% 62%', '170 80% 50%', '189 80% 45%']),
   blue: accentOverlay('Blue', '221.2 83.2% 53.3%', '210 40% 98%', '217.2 91.2% 59.8%', '222 47% 11%', ['221 83% 53%', '200 100% 50%', '180 90% 45%', '240 80% 55%', '221 70% 42%'], ['217 91% 60%', '200 100% 60%', '180 90% 55%', '240 80% 62%', '217 70% 50%']),
   indigo: accentOverlay('Indigo', '239 84% 57%', '226 100% 97%', '234 89% 64%', '226 100% 97%', ['239 84% 57%', '250 80% 55%', '260 70% 50%', '220 80% 55%', '239 70% 45%'], ['234 89% 64%', '250 80% 62%', '260 70% 58%', '220 80% 62%', '234 70% 52%']),
-  violet: accentOverlay('Violet', '262.1 83.3% 57.8%', '210 20% 98%', '263.4 70% 50.4%', '210 20% 98%', ['262 83% 58%', '280 100% 50%', '300 90% 50%', '320 80% 50%', '262 70% 45%'], ['263 70% 50%', '280 100% 60%', '300 90% 60%', '320 80% 60%', '263 70% 55%']),
+  violet: richPalette('Violet', 267, '267 76% 55%', '267 82% 66%'),
 }
 
 export const baseColorOrder: BaseColor[] = ['default', 'zinc', 'slate', 'stone', 'gray', 'mauve', 'olive', 'mist']
-export const colorThemeOrder: ColorTheme[] = ['default', 'inverse', 'red', 'rose', 'pink', 'orange', 'amber', 'yellow', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet']
+export const colorThemeOrder: ColorTheme[] = ['default', 'inverse', 'crimson', 'rose', 'pink', 'orange', 'amber', 'yellow', 'green', 'teal', 'cyan', 'ocean', 'indigo', 'violet']
 
 export const baseSwatches: Record<BaseColor, string> = {
   default: '#4f6d8c',
@@ -206,4 +244,6 @@ export const LEGACY_THEME_TO_BASE: Partial<Record<string, BaseColor>> = {
 
 export const LEGACY_COLOR_THEME: Record<string, ColorTheme> = {
   white: 'inverse',
+  red: 'crimson',
+  blue: 'ocean',
 }

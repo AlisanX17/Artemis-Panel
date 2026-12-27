@@ -13,8 +13,10 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { cn } from '@/lib/utils'
 import { NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import './artemis-nav.css'
 
 export function NavMain({
   items,
@@ -42,7 +44,7 @@ export function NavMain({
   }
 
   return (
-    <SidebarGroup>
+    <SidebarGroup className="artemis-nav">
       <SidebarGroupLabel>{t('platform')}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map(item => (
@@ -51,7 +53,7 @@ export function NavMain({
               <CollapsibleTrigger asChild>
                 <NavLink to={item.url} onClick={handleNavigation}>
                   {({ isActive }) => (
-                    <SidebarMenuButton tooltip={t(item.title)} isActive={isActive}>
+                    <SidebarMenuButton tooltip={t(item.title)} isActive={isActive} className={cn('artemis-nav-btn', isActive && 'is-active')}>
                       <item.icon />
                       <span>{t(item.title)}</span>
                     </SidebarMenuButton>
@@ -73,7 +75,7 @@ export function NavMain({
                         const subActive = location.pathname === subItem.url || (subItem.matchPrefix && (location.pathname === base || location.pathname.startsWith(`${base}/`)))
                         return (
                           <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton asChild className="flex h-8 items-center gap-2" isActive={subActive}>
+                            <SidebarMenuSubButton asChild className={cn('artemis-nav-btn flex h-8 items-center gap-2', subActive && 'is-active')} isActive={subActive}>
                               <NavLink to={subItem.url} end={!subItem.matchPrefix} onClick={handleNavigation}>
                                 <subItem.icon />
                                 <span>{t(subItem.title)}</span>

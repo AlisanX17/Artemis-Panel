@@ -2440,7 +2440,7 @@
     "rose": "玫瑰",
     "blue": "蓝色",
     "green": "绿色",
-    "violet": "紫色",
+    "violet": "紫罗兰",
     "orange": "橙色",
     "yellow": "黄色",
     "inverse": "反色",
@@ -2535,7 +2535,9 @@
     "pink": "粉色",
     "previewBadge": "实时",
     "previewCard": "次要",
-    "previewMuted": "用量"
+    "previewMuted": "用量",
+    "crimson": "绯红",
+    "ocean": "海洋"
   },
   "coreConfigModal": {
     "addConfig": "添加核心配置",

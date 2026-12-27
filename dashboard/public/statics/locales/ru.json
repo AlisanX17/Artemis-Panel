@@ -2467,7 +2467,9 @@
     "pink": "Розовый",
     "previewBadge": "Живой",
     "previewCard": "Дополнительная",
-    "previewMuted": "Использование"
+    "previewMuted": "Использование",
+    "crimson": "Багровый",
+    "ocean": "Океан"
   },
   "coreConfigModal": {
     "addConfig": "Добавить конфигурацию ядра",

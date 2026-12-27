@@ -2394,7 +2394,7 @@
     "color": "رنگ",
     "radius": "شعاع گوشه",
     "zinc": "خاکستری",
-    "rose": "صورتی",
+    "rose": "رز",
     "blue": "آبی",
     "green": "سبز",
     "violet": "بنفش",
@@ -2492,7 +2492,9 @@
     "pink": "صورتی",
     "previewBadge": "زنده",
     "previewCard": "ثانویه",
-    "previewMuted": "مصرف"
+    "previewMuted": "مصرف",
+    "crimson": "زرشکی",
+    "ocean": "اقیانوسی"
   },
   "coreConfigModal": {
     "addConfig": "افزودن پیکربندی هسته",
