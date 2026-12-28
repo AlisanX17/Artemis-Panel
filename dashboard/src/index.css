@@ -608,3 +608,80 @@ table { font-variant-numeric: tabular-nums; }
 }
 
 /* artemis-glass-end */
+
+
+/* Mobile Create/Edit User dialog: full-width sheet with stable positioning.
+   Explicitly avoid translate-based centering, which can be unreliable in mobile browsers. */
+@media (max-width: 767px) {
+  [data-user-modal] {
+    position: fixed !important;
+    inset: 8px !important;
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    translate: none !important;
+    border-radius: 18px !important;
+  }
+
+  [data-user-modal] > [data-user-modal-scroll],
+  [data-user-modal] form > [data-user-modal-scroll] {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 1 1 auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-user-modal] form {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  [data-user-modal] [data-user-modal-actions] {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    margin: 8px 0 0 !important;
+    padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
+  }
+
+  [data-user-modal] [data-user-modal-scroll] > *,
+  [data-user-modal] [data-user-modal-scroll] .w-full,
+  [data-user-modal] [data-user-modal-scroll] input,
+  [data-user-modal] [data-user-modal-scroll] textarea,
+  [data-user-modal] [data-user-modal-scroll] [role="combobox"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-user-modal] [data-user-modal-scroll] .flex {
+    min-width: 0;
+  }
+}

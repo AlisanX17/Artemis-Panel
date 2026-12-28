@@ -1426,7 +1426,7 @@ function UserModal({ isDialogOpen, onOpenChange, form, editingUser, editingUserI
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleModalOpenChange}>
-      <DialogContent className="flex h-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] min-w-0 max-w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-h-[90dvh] sm:w-full sm:max-w-lg sm:p-6 lg:min-w-[900px]">
+      <DialogContent data-user-modal className="flex h-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] min-w-0 max-w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-h-[90dvh] sm:w-full sm:max-w-lg sm:p-6 lg:min-w-[900px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {editingUser ? <Pencil className="h-5 w-5" /> : <UserRoundPlus className="h-5 w-5" />}
@@ -1436,7 +1436,7 @@ function UserModal({ isDialogOpen, onOpenChange, form, editingUser, editingUserI
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex min-h-0 min-w-0 flex-1 flex-col space-y-4">
-            <div className="mr-0 min-h-0 max-h-[calc(100dvh-11rem)] min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1 sm:-mr-4 sm:max-h-[75dvh] sm:px-2 sm:pr-4">
+            <div data-user-modal-scroll className="mr-0 min-h-0 max-h-[calc(100dvh-11rem)] min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1 sm:-mr-4 sm:max-h-[75dvh] sm:px-2 sm:pr-4">
               <div className="flex w-full flex-col items-center justify-between gap-6 lg:flex-row lg:items-start lg:pb-8">
                 <div className="w-full flex-[2] space-y-6">
                   <div className="flex w-full items-center justify-center gap-4">
@@ -2334,7 +2334,7 @@ function UserModal({ isDialogOpen, onOpenChange, form, editingUser, editingUserI
               {renderUserMetaPanel('mt-4 lg:hidden')}
             </div>
             {/* Cancel/Create buttons - always visible */}
-            <div className="-mx-1 mt-2 flex flex-row items-center justify-end gap-3 overflow-x-auto px-1 py-1 sm:mx-0 sm:px-0 sm:pt-2 sm:pb-0">
+            <div data-user-modal-actions className="-mx-1 mt-2 flex flex-row items-center justify-end gap-3 overflow-x-auto px-1 py-1 sm:mx-0 sm:px-0 sm:pt-2 sm:pb-0">
               {editingUser && (
                 <DropdownMenu modal={false} open={isActionsMenuOpen} onOpenChange={setActionsMenuOpen}>
                   <DropdownMenuTrigger asChild>
