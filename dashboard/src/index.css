@@ -685,3 +685,80 @@ table { font-variant-numeric: tabular-nums; }
     min-width: 0;
   }
 }
+
+/* artemis-mobile-dialog-system
+   Shared mobile sizing for every Radix DialogContent in the dashboard.
+   Form dialogs become inset, scrollable sheets; no fixed desktop min-width
+   or translate-based centering can push them beyond a phone viewport. */
+@media (max-width: 767px) {
+  [data-artemis-responsive-dialog]:not([data-user-modal]) {
+    position: fixed !important;
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: none !important;
+    translate: none !important;
+    border-radius: 18px !important;
+  }
+
+  [data-artemis-responsive-dialog]:not([data-user-modal]) > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  [data-artemis-responsive-dialog]:not([data-user-modal]) :is(form, .flex, .grid, [role='group']) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  [data-artemis-responsive-dialog]:not([data-user-modal]) :is(input, textarea, select, [role='combobox']) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-artemis-responsive-dialog]:not([data-user-modal]) form [class*='justify-end'],
+  [data-artemis-responsive-dialog]:not([data-user-modal]) form [class*='justify-between'] {
+    flex-wrap: wrap !important;
+  }
+
+  /* Confirmations stay compact and centered, but always fit the visible screen. */
+  [data-artemis-responsive-alert-dialog] {
+    position: fixed !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: calc(100vw - 2rem) !important;
+    min-width: 0 !important;
+    max-width: 28rem !important;
+    height: auto !important;
+    max-height: calc(100dvh - 2rem) !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: translate(-50%, -50%) !important;
+    translate: none !important;
+  }
+}
+
