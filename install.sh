@@ -140,19 +140,42 @@ EOF
   docker compose -f "$COMPOSE_FILE" up -d --build
 
   log "Waiting for API health check..."
-  local ready=0
+  local ready=0 start_retries=0 container_state=""
   for attempt in $(seq 1 60); do
     if curl --fail --silent --max-time 3 "http://127.0.0.1:$PORT/health" >/dev/null; then
       ready=1
       break
     fi
-    if [[ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER_NAME" 2>/dev/null || true)" != "true" ]]; then
-      docker logs --tail 100 "$CONTAINER_NAME" || true
-      die "Artemis container stopped during startup."
-    fi
+
+    container_state="$(docker inspect -f '{{.State.Status}}' "$CONTAINER_NAME" 2>/dev/null || true)"
+    case "$container_state" in
+      created)
+        # Docker Compose can briefly leave a newly-created container in Created
+        # while the daemon is still settling. Retry the same start operation
+        # instead of aborting the deployment immediately.
+        if [[ "$start_retries" -lt 3 ]]; then
+          start_retries=$((start_retries + 1))
+          log "Container is still in Created state; retrying start ($start_retries/3)..."
+          docker start "$CONTAINER_NAME" || true
+          sleep 2
+          continue
+        fi
+        ;;
+      exited|dead)
+        docker logs --tail 100 "$CONTAINER_NAME" || true
+        die "Artemis container exited during startup (state: $container_state)."
+        ;;
+      "")
+        log "Waiting for Docker to register the Artemis container..."
+        ;;
+    esac
     sleep 5
   done
-  [[ "$ready" -eq 1 ]] || { docker logs --tail 100 "$CONTAINER_NAME" || true; die "API did not become healthy within 5 minutes."; }
+  [[ "$ready" -eq 1 ]] || {
+    docker inspect "$CONTAINER_NAME" --format 'Container state: {{json .State}}' 2>/dev/null || true
+    docker logs --tail 100 "$CONTAINER_NAME" || true
+    die "API did not become healthy within 5 minutes."
+  }
 
   local dashboard_check
   dashboard_check="$(mktemp)"
