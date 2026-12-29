@@ -34,7 +34,24 @@ const SidebarProvider = React.forwardRef<
   }
 >(({ defaultOpen = true, open: openProp, onOpenChange: setOpenProp, className, style, children, ...props }, ref) => {
   const isMobile = useIsMobile()
-  const [openMobile, setOpenMobile] = React.useState(false)
+  const [openMobile, setOpenMobileState] = React.useState(false)
+
+  // Android Chrome can keep the virtual keyboard open when a modal navigation
+  // sheet is shown. That shrinks the visual viewport and can clip/misplace the
+  // sheet. Blur the active editor synchronously before opening the sheet.
+  const setOpenMobile = React.useCallback((nextOpen: boolean) => {
+    if (nextOpen && typeof document !== 'undefined') {
+      const activeElement = document.activeElement
+      if (
+        activeElement instanceof HTMLElement &&
+        activeElement.matches('input, textarea, select, [contenteditable=""], [contenteditable="true"]')
+      ) {
+        activeElement.blur()
+      }
+    }
+
+    setOpenMobileState(nextOpen)
+  }, [])
 
   // Initialize from localStorage if available, otherwise use defaultOpen
   const getInitialState = () => {
@@ -78,8 +95,8 @@ const SidebarProvider = React.forwardRef<
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile(open => !open) : setOpen(open => !open)
-  }, [isMobile, setOpen, setOpenMobile])
+    return isMobile ? setOpenMobile(!openMobile) : setOpen(open => !open)
+  }, [isMobile, openMobile, setOpen, setOpenMobile])
 
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
@@ -180,7 +197,7 @@ const Sidebar = React.forwardRef<
           data-mobile="true"
           data-artemis-sidebar-sheet=""
           tabIndex={-1}
-          className="bg-sidebar text-sidebar-foreground before:bg-sidebar top-0 h-[100dvh] max-h-[100dvh] w-(--sidebar-width) max-w-[90vw] p-0 outline-none before:absolute before:inset-x-0 before:top-0 before:h-[env(safe-area-inset-top)] before:content-[''] focus:outline-none [&>button]:hidden"
+          className="bg-sidebar text-sidebar-foreground before:bg-sidebar top-0 h-screen max-h-screen w-(--sidebar-width) max-w-[90vw] p-0 outline-none before:absolute before:inset-x-0 before:top-0 before:h-[env(safe-area-inset-top)] before:content-[''] focus:outline-none [&>button]:hidden"
           onOpenAutoFocus={event => {
             event.preventDefault()
           }}
