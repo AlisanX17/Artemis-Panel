@@ -9,7 +9,7 @@ import TopbarAd from '@/components/common/topbar-ad'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { getCurrentAdmin } from '@/service/api'
 import { isAuthenticationError } from '@/utils/error-utils'
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { CommandPalette } from '@/components/layout/command-palette'
 
@@ -34,6 +34,39 @@ export default function DashboardLayout() {
       delete document.documentElement.dataset.section
     }
   }, [pathname])
+
+  useEffect(() => {
+    const root = document.documentElement
+    let frame = 0
+
+    const updateVisualViewport = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        const viewport = window.visualViewport
+        root.style.setProperty('--artemis-vv-width', `${Math.round(viewport?.width ?? window.innerWidth)}px`)
+        root.style.setProperty('--artemis-vv-height', `${Math.round(viewport?.height ?? window.innerHeight)}px`)
+        root.style.setProperty('--artemis-vv-offset-left', `${Math.round(viewport?.offsetLeft ?? 0)}px`)
+        root.style.setProperty('--artemis-vv-offset-top', `${Math.round(viewport?.offsetTop ?? 0)}px`)
+      })
+    }
+
+    const viewport = window.visualViewport
+    updateVisualViewport()
+    window.addEventListener('resize', updateVisualViewport, { passive: true })
+    viewport?.addEventListener('resize', updateVisualViewport, { passive: true })
+    viewport?.addEventListener('scroll', updateVisualViewport, { passive: true })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', updateVisualViewport)
+      viewport?.removeEventListener('resize', updateVisualViewport)
+      viewport?.removeEventListener('scroll', updateVisualViewport)
+      root.style.removeProperty('--artemis-vv-width')
+      root.style.removeProperty('--artemis-vv-height')
+      root.style.removeProperty('--artemis-vv-offset-left')
+      root.style.removeProperty('--artemis-vv-offset-top')
+    }
+  }, [])
+
 
   return (
     <SidebarProvider>

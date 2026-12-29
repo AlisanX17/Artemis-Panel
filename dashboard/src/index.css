@@ -610,47 +610,43 @@ table { font-variant-numeric: tabular-nums; }
 /* artemis-glass-end */
 
 
-/* Mobile Create/Edit User dialog: full-width sheet with stable positioning.
-   Explicitly avoid translate-based centering, which can be unreliable in mobile browsers. */
+
+/* artemis-mobile-overlay-system
+   Use the visual viewport, not only the layout viewport. Android/Samsung browsers
+   shrink and offset VisualViewport when the on-screen keyboard is displayed. */
 @media (max-width: 767px) {
-  [data-user-modal] {
+  [data-artemis-responsive-dialog] {
     position: fixed !important;
-    inset: 8px !important;
-    top: 8px !important;
-    right: 8px !important;
-    bottom: 8px !important;
-    left: 8px !important;
-    width: auto !important;
+    top: calc(var(--artemis-vv-offset-top, 0px) + max(8px, env(safe-area-inset-top))) !important;
+    left: calc(var(--artemis-vv-offset-left, 0px) + max(8px, env(safe-area-inset-left))) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(calc(var(--artemis-vv-width, 100vw) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)), 56rem) !important;
     min-width: 0 !important;
-    max-width: none !important;
+    max-width: calc(var(--artemis-vv-width, 100vw) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
     height: auto !important;
     min-height: 0 !important;
-    max-height: none !important;
+    max-height: calc(var(--artemis-vv-height, 100dvh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
     margin: 0 !important;
-    padding: 14px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    overflow: hidden !important;
     box-sizing: border-box !important;
     transform: none !important;
     translate: none !important;
-    border-radius: 18px !important;
-  }
-
-  [data-user-modal] > [data-user-modal-scroll],
-  [data-user-modal] form > [data-user-modal-scroll] {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    flex: 1 1 auto !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    scroll-padding-block: 12px;
   }
 
+  /* Keep the long Create/Edit User form's action row visible while its fields scroll. */
+  [data-artemis-responsive-dialog][data-user-modal] {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding: 14px !important;
+    gap: 12px !important;
+    border-radius: 18px !important;
+  }
   [data-user-modal] form {
     width: 100% !important;
     min-width: 0 !important;
@@ -660,7 +656,17 @@ table { font-variant-numeric: tabular-nums; }
     flex-direction: column !important;
     overflow: hidden !important;
   }
-
+  [data-user-modal] [data-user-modal-scroll] {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 1 1 auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
   [data-user-modal] [data-user-modal-actions] {
     width: 100% !important;
     min-width: 0 !important;
@@ -670,95 +676,94 @@ table { font-variant-numeric: tabular-nums; }
     margin: 8px 0 0 !important;
     padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
   }
-
-  [data-user-modal] [data-user-modal-scroll] > *,
-  [data-user-modal] [data-user-modal-scroll] .w-full,
-  [data-user-modal] [data-user-modal-scroll] input,
-  [data-user-modal] [data-user-modal-scroll] textarea,
-  [data-user-modal] [data-user-modal-scroll] [role="combobox"] {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  [data-user-modal] [data-user-modal-scroll] .flex {
+  [data-user-modal] [data-user-modal-scroll] :is(*, input, textarea, [role='combobox']) {
     min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-}
 
-/* artemis-mobile-dialog-system
-   Shared mobile sizing for every Radix DialogContent in the dashboard.
-   Form dialogs become inset, scrollable sheets; no fixed desktop min-width
-   or translate-based centering can push them beyond a phone viewport. */
-@media (max-width: 767px) {
-  [data-artemis-responsive-dialog]:not([data-user-modal]) {
+  /* Confirmation dialogs remain compact and scroll within the keyboard-visible area. */
+  [data-artemis-responsive-alert-dialog] {
     position: fixed !important;
-    top: max(8px, env(safe-area-inset-top)) !important;
-    right: max(8px, env(safe-area-inset-right)) !important;
-    bottom: max(8px, env(safe-area-inset-bottom)) !important;
-    left: max(8px, env(safe-area-inset-left)) !important;
-    width: auto !important;
+    top: calc(var(--artemis-vv-offset-top, 0px) + 8px) !important;
+    left: calc(var(--artemis-vv-offset-left, 0px) + 50%) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(calc(var(--artemis-vv-width, 100vw) - 32px), 28rem) !important;
     min-width: 0 !important;
-    max-width: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    max-width: calc(var(--artemis-vv-width, 100vw) - 32px) !important;
+    max-height: calc(var(--artemis-vv-height, 100dvh) - 16px) !important;
     margin: 0 !important;
-    padding: 16px !important;
     box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: translateX(-50%) !important;
+    translate: none !important;
+  }
+
+  /* Sheets retain their chosen side/width, but use the keyboard-visible height. */
+  [data-artemis-responsive-sheet] {
+    top: var(--artemis-vv-offset-top, 0px) !important;
+    bottom: auto !important;
+    height: var(--artemis-vv-height, 100dvh) !important;
+    max-height: var(--artemis-vv-height, 100dvh) !important;
+    min-height: 0 !important;
+    overscroll-behavior: contain;
+  }
+  [data-artemis-responsive-sheet] [data-sidebar='content'] {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* The mobile navigation sheet must stay populated and scrollable above the keyboard. */
+  [data-artemis-sidebar-sheet] {
+    width: min(var(--sidebar-width, 18rem), calc(var(--artemis-vv-width, 100vw) - 16px)) !important;
+    max-width: calc(var(--artemis-vv-width, 100vw) - 16px) !important;
+    height: var(--artemis-vv-height, 100dvh) !important;
+    max-height: var(--artemis-vv-height, 100dvh) !important;
+    overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
+  }
+  [data-artemis-sidebar-sheet] > .flex {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  [data-artemis-sidebar-sheet] [data-sidebar='header'],
+  [data-artemis-sidebar-sheet] [data-sidebar='footer'] {
+    flex: 0 0 auto;
+  }
+  [data-artemis-sidebar-sheet] [data-sidebar='content'] {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    transform: none !important;
-    translate: none !important;
-    border-radius: 18px !important;
   }
 
-  [data-artemis-responsive-dialog]:not([data-user-modal]) > * {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box;
-  }
-
-  [data-artemis-responsive-dialog]:not([data-user-modal]) :is(form, .flex, .grid, [role='group']) {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  [data-artemis-responsive-dialog]:not([data-user-modal]) :is(input, textarea, select, [role='combobox']) {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  [data-artemis-responsive-dialog]:not([data-user-modal]) form [class*='justify-end'],
-  [data-artemis-responsive-dialog]:not([data-user-modal]) form [class*='justify-between'] {
-    flex-wrap: wrap !important;
-  }
-
-  /* Confirmations stay compact and centered, but always fit the visible screen. */
-  [data-artemis-responsive-alert-dialog] {
-    position: fixed !important;
-    top: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: 50% !important;
-    width: calc(100vw - 2rem) !important;
-    min-width: 0 !important;
-    max-width: 28rem !important;
-    height: auto !important;
-    max-height: calc(100dvh - 2rem) !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
+  [data-artemis-responsive-drawer] {
+    max-height: calc(var(--artemis-vv-height, 100dvh) - 8px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    transform: translate(-50%, -50%) !important;
-    translate: none !important;
+    overscroll-behavior: contain;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  /* Keep Radix menus/popovers/select lists within the visible area while typing. */
+  [data-radix-popper-content-wrapper] {
+    max-width: calc(var(--artemis-vv-width, 100vw) - 16px) !important;
+  }
+  [data-radix-popper-content-wrapper] > *,
+  [role='listbox'],
+  [role='menu'] {
+    max-height: calc(var(--artemis-vv-height, 100dvh) - 16px) !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 }
-
