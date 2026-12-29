@@ -405,7 +405,7 @@ export const Login: FC = () => {
   }, [])
 
   return (
-    <div className="flex min-h-screen w-full flex-col justify-between px-6 pb-10 pt-6">
+    <div className="flex min-h-screen supports-[height:100dvh]:min-h-dvh w-full flex-col justify-between px-6 pb-10 pt-6">
       <div className="w-full">
         <div className="flex w-full items-center justify-between">
           <Language />

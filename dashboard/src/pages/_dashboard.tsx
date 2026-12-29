@@ -45,8 +45,11 @@ export default function DashboardLayout() {
         const viewport = window.visualViewport
         // Horizontal layout stays anchored to the layout viewport. VisualViewport width
         // can shrink when Samsung/Android opens the keyboard or changes page scale.
-        root.style.setProperty('--artemis-vv-height', `${Math.round(viewport?.height ?? window.innerHeight)}px`)
-        root.style.setProperty('--artemis-vv-offset-top', `${Math.round(viewport?.offsetTop ?? 0)}px`)
+        // While pinch-zoomed, following the visual viewport makes open dialogs jump and shrink.
+        const zoomed = (viewport?.scale ?? 1) > 1.01
+        const height = zoomed ? window.innerHeight : (viewport?.height ?? window.innerHeight)
+        root.style.setProperty('--artemis-vv-height', `${Math.round(height)}px`)
+        root.style.setProperty('--artemis-vv-offset-top', `${Math.round(zoomed ? 0 : (viewport?.offsetTop ?? 0))}px`)
       })
     }
 

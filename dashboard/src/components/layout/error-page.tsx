@@ -88,7 +88,7 @@ export function ErrorPage({ error, componentStack, resetError }: ErrorPageProps)
   }, [copied, copyError, t])
 
   return (
-    <div className="bg-background flex min-h-screen w-full items-center justify-center px-4 py-8" dir={dir}>
+    <div className="bg-background flex min-h-screen supports-[height:100dvh]:min-h-dvh w-full items-center justify-center px-4 py-8" dir={dir}>
       <div className="border-border/70 bg-card text-card-foreground w-full max-w-xl rounded-lg border p-6 shadow-[var(--card-shadow)] sm:p-8">
         <div className={cn('flex items-start gap-4')}>
           <div className="bg-destructive/10 text-destructive flex h-11 w-11 shrink-0 items-center justify-center rounded-md">

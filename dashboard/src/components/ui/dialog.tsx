@@ -25,7 +25,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }
->(({ className, children, showCloseButton = true, ...props }, ref) => {
+>(({ className, children, showCloseButton = true, onOpenAutoFocus, ...props }, ref) => {
   const dir = useDirDetection()
   return (
     <DialogPortal>
@@ -38,6 +38,14 @@ const DialogContent = React.forwardRef<
           className,
         )}
         {...props}
+        onOpenAutoFocus={event => {
+          onOpenAutoFocus?.(event)
+          // On touch screens, focusing an input opens the keyboard and pushes the dialog up.
+          if (!event.defaultPrevented && window.matchMedia('(pointer: coarse)').matches) {
+            event.preventDefault()
+            ;(event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true })
+          }
+        }}
       >
         {children}
         {showCloseButton && (
