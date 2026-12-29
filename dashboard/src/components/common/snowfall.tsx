@@ -53,7 +53,7 @@ export default function Snowfall({ className = '' }: { className?: string }) {
 
   return (
     <div className={`snowfall ${className}`} aria-hidden="true">
-      {snowflakes.map((flake, index) => (
+      {snowflakes.filter((_, index) => index % 3 === 0).map((flake, index) => (
         <span
           key={`${flake.type}-${index}`}
           className="snowfall__item"

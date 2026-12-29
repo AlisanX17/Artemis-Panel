@@ -48,7 +48,7 @@ const WorkersHealthCard = () => {
   const [isCollapsed, setIsCollapsed] = useState(true)
   const { data, isLoading, isError } = useGetWorkersHealth({
     query: {
-      refetchInterval: pauseRefetch ? false : 5000,
+      refetchInterval: pauseRefetch ? false : isCollapsed ? 30_000 : 10_000,
       retry: false,
     },
   })

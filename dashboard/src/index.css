@@ -779,6 +779,52 @@ table { font-variant-numeric: tabular-nums; }
     max-height: calc(100vh - 16px);
   }
 }
+/* Lightweight rendering profile for touch devices and compact screens.
+   Keep the desktop glass treatment, but avoid large blur/compositing layers on mobile. */
+@media (max-width: 767px), (pointer: coarse) {
+  body,
+  main,
+  [data-sidebar='sidebar'] {
+    background-image: linear-gradient(160deg, var(--base), transparent 70%) !important;
+  }
+
+  [class*='bg-card'] {
+    background-color: hsl(var(--card) / .96) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 1px 3px hsl(0 0% 0% / .08) !important;
+  }
+
+  [role='dialog']:not([data-sidebar]),
+  [data-radix-popper-content-wrapper] > *,
+  [data-sonner-toast][data-sonner-toast],
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 12px 28px -20px hsl(0 0% 0% / .32) !important;
+  }
+
+  [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 var(--gloss) !important;
+    transition: background-color .12s ease, border-color .12s ease !important;
+  }
+
+  .snowfall,
+  .animate-fade-in {
+    animation: none !important;
+  }
+
+  .snowfall {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
