@@ -33,79 +33,40 @@ interface CachedAdData {
   is404: boolean
 }
 
+
+function readInitialAdState(): { config: TopbarAdConfig | null; shouldShow: boolean; shouldFetch: boolean } {
+  if (typeof window === 'undefined') return { config: null, shouldShow: false, shouldFetch: false }
+  try {
+    const cachedRaw = localStorage.getItem(TOPBAR_AD_CACHE_KEY)
+    const cached = cachedRaw ? (JSON.parse(cachedRaw) as CachedAdData) : null
+    const closedRaw = localStorage.getItem(TOPBAR_AD_STORAGE_KEY)
+    const closedAt = closedRaw ? Number.parseInt(closedRaw, 10) : 0
+    const dismissed = !!closedAt && (Date.now() - closedAt) / (1000 * 60 * 60) < HOURS_TO_HIDE
+    const fresh = !!cached && Date.now() - cached.timestamp < CACHE_DURATION
+    const config = cached && !cached.is404 ? cached.config : null
+    return { config, shouldShow: !!config?.enabled && !dismissed, shouldFetch: !fresh }
+  } catch {
+    return { config: null, shouldShow: false, shouldFetch: true }
+  }
+}
+
 export default function TopbarAd() {
   const { i18n } = useTranslation()
   const { resolvedTheme, colorTheme } = useTheme()
   const dir = useDirDetection()
   const isRTL = dir === 'rtl'
-  const [isVisible, setIsVisible] = useState(false)
+  const [initialAdState] = useState(readInitialAdState)
+  const config = initialAdState.config
+  const [isVisible, setIsVisible] = useState(initialAdState.shouldShow)
   const [isClosing, setIsClosing] = useState(false)
-  const [config, setConfig] = useState<TopbarAdConfig | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const [isAnimating, setIsAnimating] = useState(false)
   const [iconLoaded, setIconLoaded] = useState(false)
   const [iconError, setIconError] = useState(false)
 
   useEffect(() => {
-    const getCached = (): CachedAdData | null => {
-      try {
-        const cached = localStorage.getItem(TOPBAR_AD_CACHE_KEY)
-        if (!cached) return null
-        return JSON.parse(cached)
-      } catch {
-        return null
-      }
-    }
-
-    const setCache = (config: TopbarAdConfig | null, is404: boolean): void => {
-      try {
-        const data: CachedAdData = { config, timestamp: Date.now(), is404 }
-        localStorage.setItem(TOPBAR_AD_CACHE_KEY, JSON.stringify(data))
-      } catch {
-        // Silently fail
-      }
-    }
-
-    const checkShouldFetch = () => {
-      const closedTimestamp = localStorage.getItem(TOPBAR_AD_STORAGE_KEY)
-
-      if (!closedTimestamp) {
-        return true
-      }
-
-      const closedTime = parseInt(closedTimestamp, 10)
-      const now = Date.now()
-      const hoursSinceClose = (now - closedTime) / (1000 * 60 * 60)
-
-      return hoursSinceClose >= HOURS_TO_HIDE
-    }
-
-    if (!checkShouldFetch()) {
-      setIsLoading(false)
-      return
-    }
-
-    // Check cache first
-    const cached = getCached()
-    if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-      // Use cached data if still valid
-      if (cached.is404) {
-        // If it's a 404 cache, don't fetch and set config to null
-        setConfig(null)
-        setIsLoading(false)
-        return
-      } else {
-        // Use cached successful response
-        setConfig(cached.config)
-        setIsLoading(false)
-        return
-      }
-    }
-
+    if (!initialAdState.shouldFetch) return
     const loadConfig = async () => {
       try {
-        const githubApiUrl = 'https://api.github.com/repos/pasarguard/ads/contents/config.json'
-        const response = await fetch(githubApiUrl, {
+        const response = await fetch('https://api.github.com/repos/pasarguard/ads/contents/config.json', {
           cache: 'no-cache',
           referrerPolicy: 'no-referrer',
           credentials: 'omit',
@@ -113,85 +74,23 @@ export default function TopbarAd() {
         if (response.ok) {
           const apiData = await response.json()
           if (apiData.content && apiData.encoding === 'base64') {
-            const base64Content = apiData.content.replace(/\n/g, '')
+            const base64Content = apiData.content.replace(/\\n/g, '')
             const binaryString = atob(base64Content)
             const utf8String = decodeURIComponent(Array.from(binaryString, char => '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2)).join(''))
-            const data = JSON.parse(utf8String)
-            setCache(data, false)
-            setConfig(data)
+            const data = JSON.parse(utf8String) as TopbarAdConfig
+            localStorage.setItem(TOPBAR_AD_CACHE_KEY, JSON.stringify({ config: data, timestamp: Date.now(), is404: false } satisfies CachedAdData))
           } else {
-            setCache(null, false)
-            setConfig(null)
+            localStorage.setItem(TOPBAR_AD_CACHE_KEY, JSON.stringify({ config: null, timestamp: Date.now(), is404: false } satisfies CachedAdData))
           }
         } else {
-          // Cache 404 errors
-          if (response.status === 404) {
-            setCache(null, true)
-          } else {
-            setCache(null, false)
-          }
-          setConfig(null)
+          localStorage.setItem(TOPBAR_AD_CACHE_KEY, JSON.stringify({ config: null, timestamp: Date.now(), is404: response.status === 404 } satisfies CachedAdData))
         }
-      } catch (error) {
-        // On error, use cached data if available, otherwise set to null
-        if (cached && !cached.is404) {
-          setConfig(cached.config)
-        } else {
-          setConfig(null)
-        }
-      } finally {
-        setIsLoading(false)
+      } catch {
+        // A failed remote ad request must not alter the currently visible layout.
       }
     }
-
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(
-        () => {
-          setIsLoading(true)
-          loadConfig()
-        },
-        { timeout: 2000 },
-      )
-    } else {
-      setTimeout(() => {
-        setIsLoading(true)
-        loadConfig()
-      }, 500)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isLoading || !config || !config.enabled) {
-      setIsVisible(false)
-      setIsAnimating(false)
-      return
-    }
-
-    const checkShouldShow = () => {
-      const closedTimestamp = localStorage.getItem(TOPBAR_AD_STORAGE_KEY)
-
-      if (!closedTimestamp) {
-        setIsVisible(true)
-        setTimeout(() => {
-          setIsAnimating(true)
-        }, 100)
-        return
-      }
-
-      const closedTime = parseInt(closedTimestamp, 10)
-      const now = Date.now()
-      const hoursSinceClose = (now - closedTime) / (1000 * 60 * 60)
-
-      if (hoursSinceClose >= HOURS_TO_HIDE) {
-        setIsVisible(true)
-        setTimeout(() => {
-          setIsAnimating(true)
-        }, 100)
-      }
-    }
-
-    checkShouldShow()
-  }, [config, isLoading])
+    void loadConfig()
+  }, [initialAdState.shouldFetch])
 
   const handleClose = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -217,8 +116,7 @@ export default function TopbarAd() {
     }
   }, [iconUrl])
 
-  if (isLoading || !config || !config.enabled) return null
-  if (!isVisible) return null
+  if (!config || !config.enabled || !isVisible) return null
   if (!translations?.enabled) return null
 
   const handleTopbarClick = (e: React.MouseEvent) => {
@@ -242,8 +140,8 @@ export default function TopbarAd() {
         transition: isClosing
           ? 'max-height 300ms ease-in-out, opacity 300ms ease-in-out, transform 300ms ease-in-out, border 300ms ease-in-out, padding 300ms ease-in-out'
           : 'opacity 400ms ease-out, transform 400ms ease-out',
-        opacity: isClosing ? 0 : isAnimating ? 1 : 0,
-        transform: isClosing ? 'translateY(-8px)' : isAnimating ? 'translateY(0)' : 'translateY(-8px)',
+        opacity: isClosing ? 0 : 1,
+        transform: isClosing ? 'translateY(-8px)' : 'translateY(0)',
       }}
     >
       <a
@@ -256,14 +154,19 @@ export default function TopbarAd() {
         <div className={cn('mx-auto flex max-w-[1920px] items-center gap-2.5 px-3 py-2.5 sm:px-4', isRTL ? 'justify-between' : 'justify-center')}>
           <div className={cn('flex min-w-0 flex-1 items-center gap-2 text-xs sm:gap-3 sm:text-sm', isRTL ? 'justify-start' : 'justify-center')}>
             {iconUrl && !iconError && (
-              <img
-                src={iconUrl}
-                alt=""
-                className="text-foreground/75 h-5 w-5 shrink-0 rounded object-contain"
-                onLoad={() => setIconLoaded(true)}
-                onError={() => setIconError(true)}
-                style={{ display: iconLoaded ? 'block' : 'none' }}
-              />
+              <span className="relative block h-5 w-5 shrink-0">
+                <span aria-hidden="true" className="bg-foreground/10 absolute inset-0 rounded" />
+                <img
+                  src={iconUrl}
+                  alt=""
+                  width="20"
+                  height="20"
+                  className="text-foreground/75 absolute inset-0 h-5 w-5 rounded object-contain transition-opacity"
+                  onLoad={() => setIconLoaded(true)}
+                  onError={() => setIconError(true)}
+                  style={{ opacity: iconLoaded ? 1 : 0 }}
+                />
+              </span>
             )}
             <span className={cn('text-foreground/75 line-clamp-2 flex-1', isRTL ? 'text-center sm:text-right' : 'text-center sm:text-left')}>
               <span className="hidden sm:inline">{translations.text}</span>
