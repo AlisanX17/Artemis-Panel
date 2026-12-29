@@ -520,7 +520,9 @@ button.bg-primary {
 }
 [role='option'][data-highlighted], [role='menuitem'][data-highlighted] { background-color: hsl(var(--primary) / .16); }
 button:not([data-sidebar], [role='switch'], [role='checkbox']) { transition: transform .18s ease, background-color .25s, border-color .25s, box-shadow .25s; }
-button.border:hover:not(:disabled), button.bg-primary:hover:not(:disabled) { transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) {
+  button.border:hover:not(:disabled), button.bg-primary:hover:not(:disabled) { transform: translateY(-1px); }
+}
 button.border:active:not(:disabled), button.bg-primary:active:not(:disabled) { transform: scale(.97); }
 
 /* Platform navigation: glass capsules */
@@ -541,7 +543,10 @@ button.border:active:not(:disabled), button.bg-primary:active:not(:disabled) { t
   transition: background-position .55s, background-color .25s, border-color .25s, box-shadow .25s, transform .18s ease;
 }
 [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) > svg { color: var(--hue); }
-[data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):hover { color: hsl(var(--foreground)); background-color: var(--g3); background-position: 0 0, 0 0, 0 0; transform: translateY(-1px); border-color: hsl(var(--nh, 216) var(--ns, 46%) 68% / .48); }
+[data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):hover { color: hsl(var(--foreground)); background-color: var(--g3); background-position: 0 0, 0 0, 0 0; border-color: hsl(var(--nh, 216) var(--ns, 46%) 68% / .48); }
+@media (hover: hover) and (pointer: fine) {
+  [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):hover { transform: translateY(-1px); }
+}
 [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):active { transform: scale(.975); }
 [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
 [data-sidebar='content'] > [data-sidebar='group']:first-child :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])[data-active='true'] {

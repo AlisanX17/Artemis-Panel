@@ -14,7 +14,7 @@
   transition: transform .2s cubic-bezier(.2,.8,.2,1), color .2s;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .artemis-nav .artemis-nav-btn:hover {
     background: hsl(var(--primary) / .09);
     border-color: hsl(var(--primary) / .22);
