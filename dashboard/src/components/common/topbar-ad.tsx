@@ -74,7 +74,7 @@ export default function TopbarAd() {
         if (response.ok) {
           const apiData = await response.json()
           if (apiData.content && apiData.encoding === 'base64') {
-            const base64Content = apiData.content.replace(/\\n/g, '')
+            const base64Content = apiData.content.replace(/\n/g, '')
             const binaryString = atob(base64Content)
             const utf8String = decodeURIComponent(Array.from(binaryString, char => '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2)).join(''))
             const data = JSON.parse(utf8String) as TopbarAdConfig
