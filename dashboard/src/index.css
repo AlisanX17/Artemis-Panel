@@ -611,19 +611,21 @@ table { font-variant-numeric: tabular-nums; }
 
 
 
-/* artemis-mobile-overlay-system
-   Use the visual viewport, not only the layout viewport. Android/Samsung browsers
-   shrink and offset VisualViewport when the on-screen keyboard is displayed. */
+
+/* artemis-mobile-overlay-system-v2
+   Horizontal sizing always follows the layout viewport. Android/Samsung VisualViewport
+   can report a reduced width while the keyboard is open or the page is zoomed.
+   Use VisualViewport only for the visible vertical space. */
 @media (max-width: 767px) {
   [data-artemis-responsive-dialog] {
     position: fixed !important;
     top: calc(var(--artemis-vv-offset-top, 0px) + max(8px, env(safe-area-inset-top))) !important;
-    left: calc(var(--artemis-vv-offset-left, 0px) + max(8px, env(safe-area-inset-left))) !important;
-    right: auto !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
     bottom: auto !important;
-    width: min(calc(var(--artemis-vv-width, 100vw) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)), 56rem) !important;
+    width: auto !important;
     min-width: 0 !important;
-    max-width: calc(var(--artemis-vv-width, 100vw) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: calc(var(--artemis-vv-height, 100dvh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
@@ -635,10 +637,28 @@ table { font-variant-numeric: tabular-nums; }
     overflow-y: auto !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    scroll-padding-block: 12px;
+    scroll-padding-block: 16px;
   }
 
-  /* Keep the long Create/Edit User form's action row visible while its fields scroll. */
+  [data-artemis-responsive-dialog] > *,
+  [data-artemis-responsive-dialog] :is(form, .flex, .grid, [role='group']),
+  [data-artemis-responsive-dialog] :is(input, textarea, select, [role='combobox']) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Keep mobile inputs at 16px so Samsung/Chromium browsers do not auto-zoom on focus. */
+  [data-artemis-responsive-dialog] :is(input:not([type='checkbox']):not([type='radio']), textarea, select, [role='combobox'], [data-slot='select-trigger']) {
+    font-size: 16px !important;
+  }
+
+  [data-artemis-responsive-dialog] form [class*='justify-end'],
+  [data-artemis-responsive-dialog] form [class*='justify-between'] {
+    flex-wrap: wrap !important;
+  }
+
+  /* The long Create/Edit User form keeps its actions visible while fields scroll. */
   [data-artemis-responsive-dialog][data-user-modal] {
     display: flex !important;
     flex-direction: column !important;
@@ -677,35 +697,36 @@ table { font-variant-numeric: tabular-nums; }
     padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
   }
   [data-user-modal] [data-user-modal-scroll] :is(*, input, textarea, [role='combobox']) {
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
-  /* Confirmation dialogs remain compact and scroll within the keyboard-visible area. */
+  /* Confirmations use a symmetric inset instead of VisualViewport width. */
   [data-artemis-responsive-alert-dialog] {
     position: fixed !important;
     top: calc(var(--artemis-vv-offset-top, 0px) + 8px) !important;
-    left: calc(var(--artemis-vv-offset-left, 0px) + 50%) !important;
-    right: auto !important;
+    left: 16px !important;
+    right: 16px !important;
     bottom: auto !important;
-    width: min(calc(var(--artemis-vv-width, 100vw) - 32px), 28rem) !important;
+    width: auto !important;
     min-width: 0 !important;
-    max-width: calc(var(--artemis-vv-width, 100vw) - 32px) !important;
+    max-width: none !important;
+    height: auto !important;
     max-height: calc(var(--artemis-vv-height, 100dvh) - 16px) !important;
     margin: 0 !important;
     box-sizing: border-box !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    transform: translateX(-50%) !important;
+    transform: none !important;
     translate: none !important;
   }
 
-  /* Sheets retain their chosen side/width, but use the keyboard-visible height. */
+  /* Sheets keep their chosen side and width, but never exceed the layout viewport. */
   [data-artemis-responsive-sheet] {
     top: var(--artemis-vv-offset-top, 0px) !important;
     bottom: auto !important;
-    height: var(--artemis-vv-height, 100dvh) !important;
+    max-width: calc(100vw - 16px) !important;
     max-height: var(--artemis-vv-height, 100dvh) !important;
     min-height: 0 !important;
     overscroll-behavior: contain;
@@ -717,10 +738,10 @@ table { font-variant-numeric: tabular-nums; }
     -webkit-overflow-scrolling: touch;
   }
 
-  /* The mobile navigation sheet must stay populated and scrollable above the keyboard. */
+  /* Mobile sidebar width must not collapse when VisualViewport narrows around the keyboard. */
   [data-artemis-sidebar-sheet] {
-    width: min(var(--sidebar-width, 18rem), calc(var(--artemis-vv-width, 100vw) - 16px)) !important;
-    max-width: calc(var(--artemis-vv-width, 100vw) - 16px) !important;
+    width: min(var(--sidebar-width, 18rem), calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
     height: var(--artemis-vv-height, 100dvh) !important;
     max-height: var(--artemis-vv-height, 100dvh) !important;
     overflow: hidden !important;
@@ -755,13 +776,14 @@ table { font-variant-numeric: tabular-nums; }
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
-  /* Keep Radix menus/popovers/select lists within the visible area while typing. */
+  /* Menus, popovers and native select lists follow layout width, not keyboard viewport width. */
   [data-radix-popper-content-wrapper] {
-    max-width: calc(var(--artemis-vv-width, 100vw) - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
   }
   [data-radix-popper-content-wrapper] > *,
   [role='listbox'],
   [role='menu'] {
+    max-width: calc(100vw - 16px) !important;
     max-height: calc(var(--artemis-vv-height, 100dvh) - 16px) !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;

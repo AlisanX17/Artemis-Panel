@@ -43,9 +43,9 @@ export default function DashboardLayout() {
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
         const viewport = window.visualViewport
-        root.style.setProperty('--artemis-vv-width', `${Math.round(viewport?.width ?? window.innerWidth)}px`)
+        // Horizontal layout stays anchored to the layout viewport. VisualViewport width
+        // can shrink when Samsung/Android opens the keyboard or changes page scale.
         root.style.setProperty('--artemis-vv-height', `${Math.round(viewport?.height ?? window.innerHeight)}px`)
-        root.style.setProperty('--artemis-vv-offset-left', `${Math.round(viewport?.offsetLeft ?? 0)}px`)
         root.style.setProperty('--artemis-vv-offset-top', `${Math.round(viewport?.offsetTop ?? 0)}px`)
       })
     }
@@ -60,9 +60,7 @@ export default function DashboardLayout() {
       window.removeEventListener('resize', updateVisualViewport)
       viewport?.removeEventListener('resize', updateVisualViewport)
       viewport?.removeEventListener('scroll', updateVisualViewport)
-      root.style.removeProperty('--artemis-vv-width')
       root.style.removeProperty('--artemis-vv-height')
-      root.style.removeProperty('--artemis-vv-offset-left')
       root.style.removeProperty('--artemis-vv-offset-top')
     }
   }, [])
