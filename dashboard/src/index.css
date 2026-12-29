@@ -326,6 +326,20 @@
     z-index: 50;
   }
 
+  /* Keep the mobile drawer sized to the stable viewport on Chrome Android.
+     The dynamic viewport can shrink around browser UI / virtual keyboard. */
+  @supports (height: 100svh) {
+    [data-artemis-sidebar-sheet] {
+      height: 100svh;
+      max-height: 100svh;
+    }
+  }
+
+  [data-artemis-sidebar-sheet] {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Enhanced styling for collapsed sidebar icons */
   [data-sidebar='sidebar'][data-collapsible='icon'] .sidebar-icon-button {
     @apply border-sidebar-border bg-sidebar-accent/50 hover:border-sidebar-accent-foreground/20 hover:bg-sidebar-accent h-8 w-8 rounded-md border transition-all duration-200;
