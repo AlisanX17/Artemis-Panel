@@ -781,15 +781,18 @@ table { font-variant-numeric: tabular-nums; }
 
   /* Command Palette is a compact mobile action sheet, not a generic centered
      form dialog. Pin it to the visible viewport and let only its list scroll. */
-  [data-artemis-command-palette] {
+  /* Use an explicit width and a physical center anchor. Using left/right + width:auto
+     leaves intrinsic max-width/grid sizing to the browser and can produce a half-width
+     dialog in Chromium when the virtual keyboard changes the visual viewport. */
+  body [data-artemis-responsive-dialog][data-artemis-command-palette] {
     position: fixed !important;
-    top: calc(var(--artemis-vv-offset-top, 0px) + max(12px, env(safe-area-inset-top))) !important;
-    right: max(12px, env(safe-area-inset-right)) !important;
+    top: max(12px, env(safe-area-inset-top)) !important;
+    left: 50% !important;
+    right: auto !important;
     bottom: auto !important;
-    left: max(12px, env(safe-area-inset-left)) !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
+    width: min(560px, calc(100vw - 24px)) !important;
+    min-width: min(560px, calc(100vw - 24px)) !important;
+    max-width: min(560px, calc(100vw - 24px)) !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: calc(var(--artemis-vv-height, 100vh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
@@ -798,22 +801,32 @@ table { font-variant-numeric: tabular-nums; }
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
-    transform: none !important;
+    transform: translateX(-50%) !important;
     translate: none !important;
     border-radius: 16px !important;
     box-sizing: border-box !important;
   }
 
-  [data-artemis-command-palette] [cmdk-root] {
+  body [data-artemis-responsive-dialog][data-artemis-command-palette] [cmdk-root] {
     width: 100% !important;
     min-width: 0 !important;
+    max-width: 100% !important;
     min-height: 0 !important;
     height: auto !important;
     max-height: inherit !important;
     flex: 0 1 auto !important;
   }
 
-  [data-artemis-command-palette] [cmdk-list] {
+  body [data-artemis-responsive-dialog][data-artemis-command-palette] [cmdk-input-wrapper],
+  body [data-artemis-responsive-dialog][data-artemis-command-palette] [cmdk-input] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body [data-artemis-responsive-dialog][data-artemis-command-palette] [cmdk-list] {
+    min-width: 0 !important;
     min-height: 0 !important;
     max-height: min(300px, calc(var(--artemis-vv-height, 100vh) - 180px)) !important;
     overflow-x: hidden !important;
