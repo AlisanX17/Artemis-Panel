@@ -778,6 +778,49 @@ table { font-variant-numeric: tabular-nums; }
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
+
+  /* Command Palette is a compact mobile action sheet, not a generic centered
+     form dialog. Pin it to the visible viewport and let only its list scroll. */
+  [data-artemis-command-palette] {
+    position: fixed !important;
+    top: calc(var(--artemis-vv-offset-top, 0px) + max(12px, env(safe-area-inset-top))) !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: auto !important;
+    left: max(12px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(var(--artemis-vv-height, 100vh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform: none !important;
+    translate: none !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-artemis-command-palette] [cmdk-root] {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: inherit !important;
+    flex: 0 1 auto !important;
+  }
+
+  [data-artemis-command-palette] [cmdk-list] {
+    min-height: 0 !important;
+    max-height: min(300px, calc(var(--artemis-vv-height, 100vh) - 180px)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* Small viewport/browser fallbacks and reduced motion. */
