@@ -106,7 +106,17 @@ const Dashboard = () => {
       </div>
 
       <div className="w-full px-3 pt-2 sm:px-4">
-        <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="artemis-dashboard flex flex-col gap-4 sm:gap-6">
+          <section className="artemis-hero">
+            <img className="artemis-hero__logo" src="/statics/favicon/artemis-logo.png?v=2" alt="Artemis" />
+            <div className="min-w-0">
+              <h2 className="text-2xl font-semibold">Artemis</h2>
+              <p className="text-muted-foreground text-sm">{t('dashboardDescription')}</p>
+            </div>
+            <div className="artemis-hero__sky" aria-hidden="true">
+              <i /><i /><i /><i /><i />
+            </div>
+          </section>
           <DashboardStatistics resourceData={systemResourceStatsData} usersData={systemUsersStatsData} />
           {canReadNodeStats && <WorkersHealthCard />}
           <Separator className="my-4" />
