@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Infinity } from 'lucide-react'
+import { Infinity } from '@/components/icons'
 import { ListColumn } from '@/components/common/list-generator'
 import { UserTemplateResponse } from '@/service/api'
 import UserTemplateActionsMenu from '@/features/templates/components/user-template-actions-menu'

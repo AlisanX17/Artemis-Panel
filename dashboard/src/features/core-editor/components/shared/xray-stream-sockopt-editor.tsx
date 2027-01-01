@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/utils'
-import { Plus, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Plus, SlidersHorizontal, Trash2 } from '@/components/icons'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 export type SockoptJson = Record<string, unknown>

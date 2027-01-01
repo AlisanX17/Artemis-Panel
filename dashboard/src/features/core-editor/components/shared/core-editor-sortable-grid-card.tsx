@@ -3,7 +3,7 @@ import type { UniqueIdentifier } from '@dnd-kit/core'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { cn } from '@/lib/utils'
-import { GripVertical } from 'lucide-react'
+import { GripVertical } from '@/components/icons'
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 

@@ -17,7 +17,7 @@ import {
   type VlessBuilderOptions,
   type VlessEncryptionResult,
 } from '@/lib/xray-generation'
-import { Info, Key, Shield } from 'lucide-react'
+import { Info, Key, Shield } from '@/components/icons'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'

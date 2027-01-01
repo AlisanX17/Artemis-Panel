@@ -10,7 +10,7 @@ import { LoaderButton } from '@/components/ui/loader-button'
 import { cn } from '@/lib/utils'
 import useDirDetection from '@/hooks/use-dir-detection'
 import i18n from '@/locales/i18n'
-import { Globe } from 'lucide-react'
+import { Globe } from '@/components/icons'
 
 interface UpdateGeofilesDialogProps {
   node: NodeResponse

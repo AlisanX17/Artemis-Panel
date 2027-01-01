@@ -56,7 +56,6 @@ export const firstAllowedRoute = (admin: AdminDetails | null | undefined) => {
   if (hasPermission(admin, 'system', 'read')) return '/'
   if (hasPermission(admin, 'users', 'read')) return '/users'
   if (hasPermission(admin, 'nodes', 'stats')) return '/statistics'
-  if (canReadResourcePage(admin, 'hosts')) return '/hosts'
   if (canReadResourcePage(admin, 'groups')) return '/groups'
   if (canReadResourcePage(admin, 'admins')) return '/admins'
   if (canReadResourcePage(admin, 'nodes')) return '/nodes'
@@ -64,7 +63,7 @@ export const firstAllowedRoute = (admin: AdminDetails | null | undefined) => {
   if (hasPermission(admin, 'nodes', 'logs')) return '/nodes/logs'
   if (canReadResourcePage(admin, 'templates')) return '/templates/user'
   if (canReadResourcePage(admin, 'client_templates')) return '/templates/client'
-  return '/settings/theme'
+  return '/hosts'
 }
 
 export const canAccessRoute = (admin: AdminDetails | null | undefined, pathname: string) => {
@@ -73,7 +72,7 @@ export const canAccessRoute = (admin: AdminDetails | null | undefined, pathname:
   if (pathname.startsWith('/theme') || pathname.startsWith('/settings/theme')) return true
   if (pathname.startsWith('/users')) return hasPermission(admin, 'users', 'read')
   if (pathname.startsWith('/statistics')) return hasPermission(admin, 'nodes', 'stats')
-  if (pathname.startsWith('/hosts')) return canReadResourcePage(admin, 'hosts')
+  if (pathname.startsWith('/hosts')) return true // every admin has their own host names and order
   if (pathname.startsWith('/groups')) return canReadResourcePage(admin, 'groups')
   if (pathname === '/templates') return canReadResourcePage(admin, 'templates') || canReadResourcePage(admin, 'client_templates')
   if (pathname.startsWith('/templates/client')) return canReadResourcePage(admin, 'client_templates')

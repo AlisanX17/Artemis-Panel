@@ -4,7 +4,7 @@ import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { UserStatus } from '@/service/api'
 import { useRelativeExpiryDate } from '@/utils/dateFormatter'
-import { Clock } from 'lucide-react'
+import { Clock } from '@/components/icons'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 

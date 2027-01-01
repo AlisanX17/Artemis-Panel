@@ -1,6 +1,6 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { Merge } from 'lucide-react'
+import { Merge } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 interface ClientTemplateMarkersProps {

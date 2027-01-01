@@ -19,7 +19,7 @@ import {
   type ChartViewType,
   type DatePickerPreference,
 } from '@/utils/userPreferenceStorage'
-import { BarChart3, CalendarClock, Check, FileJson2, Languages, Monitor, Moon, Palette, RotateCcw, Ruler, Sun, SunMoon, SwatchBook, TrendingUp } from 'lucide-react'
+import { BarChart3, CalendarClock, Check, FileJson2, Languages, Monitor, Moon, Palette, RotateCcw, Ruler, Sun, SunMoon, SwatchBook, TrendingUp } from '@/components/icons'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -105,7 +105,7 @@ export default function ThemeSettings() {
   const handleColorChange = (colorName: ColorTheme) => {
     setColorTheme(colorName)
     toast.success(t('success'), {
-      description: `${t('theme.themeSaved')} - ${t(`theme.${colorName}`, { defaultValue: accentThemes[colorName].name })}`,
+      description: `${t('theme.themeSaved')} - ${t(`theme.${colorName}`)}`,
       duration: 2000,
     })
   }
@@ -256,39 +256,11 @@ export default function ThemeSettings() {
         </Section>
 
         <Section icon={<Palette className="text-primary h-4 w-4" />} title={t('theme.themeColor')} description={t('theme.themeColorDescription')}>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {(['crimson', 'ocean', 'rose', 'violet'] as const).map(name => {
-              const v = accentThemes[name][resolvedTheme]
-              const hsl = (key: string) => `hsl(${v[key]})`
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={colorTheme === name}
-                  onClick={() => handleColorChange(name)}
-                  className={cn(
-                    'rounded-2xl border-2 p-3 text-start transition-transform hover:-translate-y-1 motion-reduce:transform-none',
-                    colorTheme === name ? 'border-primary' : 'border-border',
-                  )}
-                  style={{
-                    background: `linear-gradient(145deg, ${hsl('--card')}, ${hsl('--sidebar-accent')})`,
-                    color: hsl('--foreground'),
-                  }}
-                >
-                  <span className="block h-10 rounded-xl" style={{ background: `linear-gradient(120deg, ${hsl('--primary')}, ${hsl('--chart-2')})` }} />
-                  <span className="mt-2 flex items-center justify-between text-sm font-semibold">
-                    {accentThemes[name].name}
-                    {colorTheme === name && <Check className="h-4 w-4" />}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
           <ColorDotPicker
             value={colorTheme}
             options={colorThemeOrder}
             onChange={handleColorChange}
-            getLabel={name => t(`theme.${name}`, { defaultValue: accentThemes[name].name })}
+            getLabel={name => t(`theme.${name}`)}
             getColor={name => (name === 'default' ? baseSwatches[customization.baseColor] : resolveTokenHex(accentThemes[name][resolvedTheme], '--primary'))}
           />
         </Section>

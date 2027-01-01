@@ -3,7 +3,7 @@ import { DEFAULT_MONACO_CODE_EDITOR_OPTIONS } from '@/components/common/code-edi
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { JsonValue } from '@pasarguard/xray-config-kit'
-import { Maximize2, Minimize2 } from 'lucide-react'
+import { Maximize2, Minimize2 } from '@/components/icons'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'

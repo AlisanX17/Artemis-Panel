@@ -271,7 +271,7 @@ async def passkey_register_options(
     challenge = secrets.token_bytes(32)
     options = generate_registration_options(
         rp_id=rp_id,
-        rp_name="PasarGuard",
+        rp_name="Artemis",
         user_name=db_admin.username,
         user_id=str(db_admin.id).encode(),
         user_display_name=db_admin.username,

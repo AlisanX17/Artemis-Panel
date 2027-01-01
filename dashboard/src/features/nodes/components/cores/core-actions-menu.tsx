@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
-import { Copy, MoreVertical, Pencil, Trash2 } from 'lucide-react'
+import { Copy, MoreVertical, Pencil, Trash2 } from '@/components/icons'
 import { CoreResponse } from '@/service/api'
 
 interface CoreActionsMenuProps {

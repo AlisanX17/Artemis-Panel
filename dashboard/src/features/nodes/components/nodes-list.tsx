@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleFadingArrowUp, Power, PowerOff, RefreshCcw, Trash2, WifiSync } from 'lucide-react'
+import { CircleFadingArrowUp, Power, PowerOff, RefreshCcw, Trash2, WifiSync } from '@/components/icons'
 import Node from '@/features/nodes/components/node'
 import {
   useBulkDeleteNodes,

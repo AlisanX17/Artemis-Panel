@@ -23,7 +23,7 @@ import { formatWireguardReserved, parseWireguardReservedInput, wireguardReserved
 import { useCoreEditorStore } from '@/features/core-editor/state/core-editor-store'
 import type { Outbound } from '@pasarguard/xray-config-kit'
 import type { TFunction } from 'i18next'
-import { AlertTriangle, Globe2, ListOrdered, Plus, Radio, Scissors, Trash2 } from 'lucide-react'
+import { AlertTriangle, Globe2, ListOrdered, Plus, Radio, Scissors, Trash2 } from '@/components/icons'
 import { useEffect, useMemo, useState } from 'react'
 
 type PatchOutbound = (next: Outbound) => void

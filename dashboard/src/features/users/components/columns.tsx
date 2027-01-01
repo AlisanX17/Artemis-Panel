@@ -1,6 +1,6 @@
 import { UserListItem, UserStatus } from '@/service/api'
 import type { ColumnDef, Row, Table } from '@tanstack/react-table'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/components/icons'
 import ActionButtons from './action-buttons'
 import { OnlineBadge } from './online-badge'
 import { StatusBadge } from './status-badge'

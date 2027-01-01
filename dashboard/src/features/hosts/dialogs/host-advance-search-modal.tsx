@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { HostAdvanceSearchFormValues } from '@/features/hosts/forms/host-advance-search-form'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { ProxyHostSecurity, UserStatus } from '@/service/api'
-import { Search, X } from 'lucide-react'
+import { Search, X } from '@/components/icons'
 import type { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 

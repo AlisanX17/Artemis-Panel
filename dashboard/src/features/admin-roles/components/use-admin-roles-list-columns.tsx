@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Crown, Shield, ShieldCheck } from 'lucide-react'
+import { Crown, Shield, ShieldCheck } from '@/components/icons'
 
 import { Badge } from '@/components/ui/badge'
 import { ListColumn } from '@/components/common/list-generator'

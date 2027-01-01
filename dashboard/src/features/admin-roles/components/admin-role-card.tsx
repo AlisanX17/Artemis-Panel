@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Crown, Shield, ShieldCheck } from 'lucide-react'
+import { Crown, Shield, ShieldCheck } from '@/components/icons'
 
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'

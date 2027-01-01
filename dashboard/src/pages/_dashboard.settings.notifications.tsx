@@ -34,7 +34,7 @@ import {
   Megaphone,
   Plus,
   Trash2,
-} from 'lucide-react'
+} from '@/components/icons'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'

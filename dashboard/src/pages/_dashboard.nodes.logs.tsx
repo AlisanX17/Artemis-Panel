@@ -1,4 +1,4 @@
-import { Download as DownloadIcon, Loader2, Pause, Play } from 'lucide-react'
+import { Download as DownloadIcon, Loader2, Pause, Play } from '@/components/icons'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card, CardContent } from '@/components/ui/card'

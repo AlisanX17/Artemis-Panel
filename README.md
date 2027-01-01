@@ -1,48 +1,46 @@
 # Artemis Panel
 
-An independently maintained Artemis-branded build based on [PasarGuard](https://github.com/PasarGuard/panel).
+A proxy management panel built on [PasarGuard 5.6.0](https://github.com/PasarGuard/panel), licensed under AGPL-3.0.
 
-## Installation
+[فارسی](README-fa.md)
 
-Supported installer target: Ubuntu with `apt`. Run as root:
+## What Artemis adds
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/AlisanX17/Artemis-Panel/main/install.sh)
-```
+- **Host names and order per admin.** Each admin renames and reorders hosts for their own view and their own users' subscriptions. Master hosts are not changed.
+- **Owner-only host management.** Only the owner creates, edits or deletes hosts.
+- **Paste an Xray inbound.** Cores page, *Paste inbound*: JSON is checked for structure, duplicate tags and port clashes before it is saved.
+- A new identity, theme and icon set.
 
-The installer installs the required dependencies, downloads Artemis to `/opt/artemis`, builds the dashboard, creates administrator credentials when needed, starts the panel, and checks its health.
+## Install with Docker
 
-**Important:** The current installer is a test deployment. It binds the panel to `127.0.0.1:18000` (localhost only); it does not expose the dashboard publicly or configure a domain/HTTPS. Connect from your computer with:
-
-```bash
-ssh -L 18000:127.0.0.1:18000 root@YOUR_SERVER_IP
-```
-
-Then open [http://localhost:18000](http://localhost:18000).
-
-The installer prints the administrator username and password after a successful installation. Keep the password private.
-
-## Management
-
-After installation, use the installed script:
+Do not use the PasarGuard install script or image: they install PasarGuard, not Artemis.
 
 ```bash
-bash /opt/artemis/install.sh status
-bash /opt/artemis/install.sh logs
-bash /opt/artemis/install.sh update
-bash /opt/artemis/install.sh uninstall
+git clone https://github.com/AlisanX17/Artemis-Panel.git
+cd Artemis-Panel
+cp .env.example .env    # then edit it
+(cd dashboard && bun install)
+./build_dashboard.sh    # needs bun and Node.js 22.18+
+docker compose up -d --build
+docker compose exec pasarguard pasarguard-cli --help
 ```
 
-Uninstall removes the Artemis container and its dedicated Compose network but preserves `/opt/artemis/data` and the environment file. Back up your data before making changes.
+Nodes are the unchanged [PasarGuard Node](https://github.com/PasarGuard/node).
 
-## Data and configuration
+## Upgrade an existing PasarGuard 5.6.0
 
-- Application directory: `/opt/artemis`
-- Persistent data: `/opt/artemis/data`
-- Environment and credentials: `/opt/artemis/.env.test`
+1. Stop the panel and back up the database and `/var/lib/pasarguard`.
+2. Keep your `.env`, switch to this code and build as above.
+3. The database migration runs on start (`alembic upgrade head`). It only adds the `admin_host_preferences` table.
 
-Do not publish or share the environment file; it contains administrator credentials and configuration secrets.
+To go back, run `alembic downgrade 1a2b3c4d5e6f` with the Artemis code, then start PasarGuard again.
 
-## Credits and license
+Service names, data paths and environment variables keep their PasarGuard names so existing installs keep working.
 
-Artemis Panel is based on [PasarGuard](https://github.com/PasarGuard/panel). This repository contains upstream-derived code licensed under **GNU Affero General Public License v3.0 (AGPL-3.0)**. Preserve applicable copyright and license notices and comply with the license when modifying or distributing the software.
+## Development
+
+```bash
+uv sync --frozen
+uv run pytest -n 4
+cd dashboard && bun install && bun run typecheck && bun test
+```

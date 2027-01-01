@@ -1,5 +1,5 @@
 import { ColumnDef } from '@tanstack/react-table'
-import { MoreVertical, Trash2, Edit2, RotateCcw, KeyRound, UserRound } from 'lucide-react'
+import { MoreVertical, Trash2, Edit2, RotateCcw, KeyRound, UserRound } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'

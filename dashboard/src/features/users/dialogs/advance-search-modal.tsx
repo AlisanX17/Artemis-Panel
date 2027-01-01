@@ -14,7 +14,7 @@ import type { AdvanceSearchFormValue } from '@/features/users/forms/advance-sear
 import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { useGetGroupsSimple } from '@/service/api'
-import { Search, X } from 'lucide-react'
+import { Search, X } from '@/components/icons'
 import type { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Separator } from '@/components/ui/separator'

@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowRight, LucideIcon } from 'lucide-react'
+import { ArrowRight, LucideIcon } from '@/components/icons'
 import { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 

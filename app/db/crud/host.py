@@ -5,6 +5,7 @@ from sqlalchemy.dialects.mysql import insert as mysql_insert
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db.crud.host_preference import delete_preferences_for_hosts
 from app.db.models import ProxyHost, ProxyInbound
 from app.models.host import CreateHost, HostListQuery
 
@@ -213,6 +214,7 @@ async def remove_host(db: AsyncSession, db_host: ProxyHost) -> ProxyHost:
     Returns:
         ProxyHost: The removed proxy host.
     """
+    await delete_preferences_for_hosts(db, [db_host.id])
     await db.delete(db_host)
     await db.commit()
     return db_host
@@ -229,5 +231,6 @@ async def remove_hosts(db: AsyncSession, host_ids: list[int]) -> None:
     if not host_ids:
         return
 
+    await delete_preferences_for_hosts(db, host_ids)
     await db.execute(delete(ProxyHost).where(ProxyHost.id.in_(host_ids)))
     await db.commit()

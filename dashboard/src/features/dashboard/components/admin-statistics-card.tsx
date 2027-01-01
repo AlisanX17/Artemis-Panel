@@ -1,6 +1,6 @@
 import { AdminDetails, SystemUsersStats, useGetSystemUsersStats } from '@/service/api'
-import { UserCog, Users } from 'lucide-react'
-import { Suspense, lazy, useEffect, useRef, useState, type ComponentProps } from 'react'
+import { UserCog, Users } from '@/components/icons'
+import { Suspense, lazy, useEffect, useState, type ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Skeleton } from '@/components/ui/skeleton'
 import UserStatisticsCard from './users-statistics-card'
@@ -22,42 +22,19 @@ function DataUsageChartSkeleton() {
 }
 
 function DeferredDataUsageChart(props: ComponentProps<typeof DataUsageChart>) {
-  const containerRef = useRef<HTMLDivElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
 
   useEffect(() => {
-    const element = containerRef.current
-    if (!element) return
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldLoad(true)
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          setShouldLoad(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '180px 0px' },
-    )
-
-    observer.observe(element)
-    return () => observer.disconnect()
+    const id = window.setTimeout(() => setShouldLoad(true), 250)
+    return () => window.clearTimeout(id)
   }, [])
 
+  if (!shouldLoad) return <DataUsageChartSkeleton />
+
   return (
-    <div ref={containerRef} className="min-w-0">
-      {shouldLoad ? (
-        <Suspense fallback={<DataUsageChartSkeleton />}>
-          <DataUsageChart {...props} />
-        </Suspense>
-      ) : (
-        <DataUsageChartSkeleton />
-      )}
-    </div>
+    <Suspense fallback={<DataUsageChartSkeleton />}>
+      <DataUsageChart {...props} />
+    </Suspense>
   )
 }
 
@@ -84,7 +61,7 @@ const AdminStatisticsCard = ({
   const { data: adminSystemStats } = useGetSystemUsersStats(systemStatsParams, {
     query: {
       enabled: shouldFetchStats,
-      refetchInterval: 15_000,
+      refetchInterval: 5000,
     },
   })
 

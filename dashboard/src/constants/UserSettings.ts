@@ -1,4 +1,4 @@
-import { AlertCircle, Ban, Clock, Wifi } from 'lucide-react'
+import { AlertCircle, Ban, Clock, Wifi } from '@/components/icons'
 import { ForwardRefExoticComponent, SVGProps } from 'react'
 
 export const statusColors: {

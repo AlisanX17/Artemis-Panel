@@ -172,7 +172,3 @@ deadlock-analysis.md
 # AI
 .AGENT
 graphify-out
-
-# Artemis test deployment secrets and persistent data
-.env.test
-/data/

@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { CustomVariablesPopover, VariablesList } from '@/components/ui/variables-popover'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { useIsMobile } from '@/hooks/use-mobile'
-import { Info, Plus, Trash2 } from 'lucide-react'
+import { Info, Plus, Trash2 } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface SubscriptionResponseHeadersSectionProps {

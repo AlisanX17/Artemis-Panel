@@ -1,6 +1,6 @@
 import PageHeader from '@/components/layout/page-header'
 import { Separator } from '@/components/ui/separator'
-import { Plus } from 'lucide-react'
+import { Plus } from '@/components/icons'
 import Groups from '@/features/groups/components/groups-list'
 import { useAdmin } from '@/hooks/use-admin'
 import { hasPermission } from '@/utils/rbac'

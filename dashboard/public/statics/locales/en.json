@@ -199,7 +199,7 @@
   "discussionGroup": "Discussion Group",
   "github": "GitHub",
   "community": "Community",
-  "supportUs": "Support Project",
+  "supportUs": "Support Us",
   "manageHosts": "Manage and control hosts",
   "manageSettings": "Manage and control settings",
   "settings": {
@@ -1990,7 +1990,7 @@
   "monitorServers": "Monitor your servers and users",
   "manageServers": "Control your server details",
   "nodes.addHostForEveryInbound": "Add this node as a new host for every inbound",
-  "nodes.addNewArtemisNode": "Create New Artemis Node",
+  "nodes.addNewPasarGuardNode": "Create New PasarGuard Node",
   "nodes.addNodeSuccess": "Node {{name}} created successfully",
   "nodes.apply": "modifyNode",
   "nodes.certificate": "Certificate",
@@ -2000,7 +2000,7 @@
   "nodes.nodePort": "Port",
   "nodes.reconnect": "Reconnect",
   "nodes.reconnecting": "Reconnecting...",
-  "nodes.title": "Using Artemis-Node, you are able to scale up your connection quality by creating different nodes on different servers.",
+  "nodes.title": "Using PasarGuard-Node, you are able to scale up your connection quality by creating different nodes on different servers.",
   "nodes.usageCoefficient": "Usage Ratio",
   "on_hold": "On Hold",
   "duplicate": "Duplicate",
@@ -2586,9 +2586,7 @@
     "pink": "Pink",
     "previewBadge": "Live",
     "previewCard": "Secondary",
-    "previewMuted": "Usage",
-    "crimson": "Crimson",
-    "ocean": "Ocean"
+    "previewMuted": "Usage"
   },
   "coreConfigModal": {
     "addConfig": "Create Core Configuration",
@@ -4222,5 +4220,38 @@
     "updateCommandLabel": "Connect via SSH and run:",
     "closeBanner": "Close update notification",
     "needsUpdate": "Needs update"
+  },
+  "myHosts": {
+    "title": "My host names",
+    "description": "Rename and reorder hosts for your own account",
+    "masterTab": "Panel hosts",
+    "hint": "Drag to reorder. Leave a name empty to use the panel name. Changes apply to your view and to your users’ subscriptions only.",
+    "move": "Move {{name}}",
+    "displayName": "Display name for {{name}}",
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "saveFailed": "Changes were not saved",
+    "discard": "Discard",
+    "reset": "Use panel names and order",
+    "resetDone": "Restored panel names and order",
+    "loadFailed": "Hosts could not be loaded.",
+    "retry": "Try again",
+    "empty": "No hosts are available to your account yet."
+  },
+  "pasteInbound": {
+    "button": "Paste inbound",
+    "title": "Add inbounds from JSON",
+    "description": "Paste an inbound, a list of inbounds, or a config with an inbounds section. It is checked before anything is saved.",
+    "core": "Xray core",
+    "input": "Inbound JSON",
+    "checking": "Checking…",
+    "ready": "Ready to add",
+    "restart": "Restart this core’s nodes after adding",
+    "add": "Add to core",
+    "close": "Close",
+    "added_one": "{{count}} inbound added",
+    "added_other": "{{count}} inbounds added",
+    "nextStep": "Added. Create a host for it and add it to a group to serve users.",
+    "failed": "The request failed. Try again."
   }
 }

@@ -4,7 +4,7 @@ import { ListColumn } from '@/components/common/list-generator'
 import { BaseHost } from '@/service/api'
 import { cn } from '@/lib/utils'
 import HostActionsMenu from '@/features/hosts/components/host-actions-menu'
-import { Settings } from 'lucide-react'
+import { Settings } from '@/components/icons'
 
 interface UseHostsListColumnsProps {
   onEdit: (host: BaseHost) => void

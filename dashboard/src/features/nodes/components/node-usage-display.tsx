@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { Progress } from '@/components/ui/progress'
 import { formatBytes } from '@/utils/formatByte'
 import { NodeResponse } from '@/service/api'
-import { Download, Gauge, HardDrive, Upload } from 'lucide-react'
+import { Download, Gauge, HardDrive, Upload } from '@/components/icons'
 import { statusColors } from '@/constants/UserSettings'
 
 interface NodeUsageDisplayProps {

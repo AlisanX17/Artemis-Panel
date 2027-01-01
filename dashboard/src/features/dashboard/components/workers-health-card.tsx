@@ -7,7 +7,7 @@ import { DOCUMENTATION } from '@/constants/Project'
 import { cn } from '@/lib/utils'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { useGetWorkersHealth } from '@/service/api'
-import { ChevronDown, ChevronRight, Clock, HelpCircle, Server, ServerCog } from 'lucide-react'
+import { ChevronDown, ChevronRight, Clock, HelpCircle, Server, ServerCog } from '@/components/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -42,13 +42,13 @@ const dotClassMap: Record<WorkerStatusVariant, string> = {
 }
 
 const WorkersHealthCard = () => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const dir = useDirDetection()
   const [pauseRefetch, setPauseRefetch] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(true)
   const { data, isLoading, isError } = useGetWorkersHealth({
     query: {
-      refetchInterval: pauseRefetch ? false : isCollapsed ? 30_000 : 10_000,
+      refetchInterval: pauseRefetch ? false : 5000,
       retry: false,
     },
   })
@@ -60,11 +60,7 @@ const WorkersHealthCard = () => {
   const schedulerMeta = statusLabelMap[schedulerStatus] ?? { label: scheduler?.status || 'Unknown', variant: 'blank' }
   const nodeMeta = statusLabelMap[nodeStatus] ?? { label: node?.status || 'Unknown', variant: 'blank' }
   const natsDisabled = [scheduler?.error, node?.error].some(error => error?.toLowerCase().includes('nats is disabled'))
-  const workerHealthDocsUrl = useMemo(() => {
-    const locale = i18n.resolvedLanguage || i18n.language || 'en'
-    const normalizedLocale = locale.split('-')[0]
-    return `${DOCUMENTATION}/${normalizedLocale}/learn/multi-worker/`
-  }, [i18n.language, i18n.resolvedLanguage])
+  const workerHealthDocsUrl = DOCUMENTATION
   const summaryStatus = useMemo(() => {
     if (!scheduler && !node) return { label: t('workersHealth.status.unknown', { defaultValue: 'Unknown' }), variant: 'blank' as WorkerStatusVariant }
     if (schedulerStatus === 'unavailable' || nodeStatus === 'unavailable')

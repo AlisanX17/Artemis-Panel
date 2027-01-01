@@ -659,6 +659,16 @@ class ProxyHost(Base, IdMixin):
     cipher_suites: Mapped[str | None] = mapped_column(String(1024), default=None)
 
 
+class AdminHostPreference(Base):
+    """One admin's private view of a host: a display name and a position. The host row is never touched."""
+
+    __tablename__ = "admin_host_preferences"
+    admin_id: Mapped[int] = fk_id_column("admins.id", ondelete="CASCADE", primary_key=True)
+    host_id: Mapped[int] = fk_id_column("hosts.id", ondelete="CASCADE", primary_key=True, index=True)
+    display_name: Mapped[str | None] = mapped_column(String(256), default=None)
+    position: Mapped[int | None] = mapped_column(default=None)
+
+
 class System(Base, IdMixin):
     __tablename__ = "system"
     uplink: Mapped[int] = mapped_column(BigInteger, default=0)

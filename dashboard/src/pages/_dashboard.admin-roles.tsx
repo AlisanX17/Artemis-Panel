@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@/components/icons'
 
 import PageHeader from '@/components/layout/page-header'
 import { Separator } from '@/components/ui/separator'

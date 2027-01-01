@@ -27,7 +27,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import { Eye, Pencil, Plus } from 'lucide-react'
+import { Eye, Pencil, Plus } from '@/components/icons'
 
 function defaultRouting(): Routing {
   return { domainStrategy: 'AsIs', rules: [] }

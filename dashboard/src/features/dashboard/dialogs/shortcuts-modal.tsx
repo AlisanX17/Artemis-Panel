@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useTranslation } from 'react-i18next'
-import { UsersIcon, Group, LayoutTemplate, ListTodo, Share2Icon, Cpu, UserCog, Bookmark } from 'lucide-react'
+import { UsersIcon, Group, LayoutTemplate, ListTodo, Share2Icon, Cpu, UserCog, Bookmark } from '@/components/icons'
 
 interface QuickAction {
   id: string

@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Bolt, GripVertical, Trash2 } from 'lucide-react'
+import { Bolt, GripVertical, Trash2 } from '@/components/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

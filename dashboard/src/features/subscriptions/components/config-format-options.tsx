@@ -1,4 +1,4 @@
-import { Cat, CircleOff, Code, GlobeLock, ListTree } from 'lucide-react'
+import { Cat, CircleOff, Code, GlobeLock, ListTree } from '@/components/icons'
 import { WireguardIcon, XrayIcon, SingboxIcon, MihomoIcon } from '@/components/icons/format-icons'
 
 export const configFormatOptions = [

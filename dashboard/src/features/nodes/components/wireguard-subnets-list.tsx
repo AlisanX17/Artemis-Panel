@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { useGetWireguardSubnets, type WireGuardSubnetUsage } from '@/service/api'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/components/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

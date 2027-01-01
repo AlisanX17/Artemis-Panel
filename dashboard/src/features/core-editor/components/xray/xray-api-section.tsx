@@ -3,7 +3,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { useCoreEditorStore } from '@/features/core-editor/state/core-editor-store'
 import { findUnknownApiServices, getSelectedOptional, OPTIONAL_API_SERVICES, REQUIRED_API_SERVICES, setRawOptionalService } from '@/lib/xray-api-services'
 import type { Profile } from '@pasarguard/xray-config-kit'
-import { Webhook } from 'lucide-react'
+import { Webhook } from '@/components/icons'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 

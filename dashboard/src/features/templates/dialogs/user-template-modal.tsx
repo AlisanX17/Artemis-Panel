@@ -29,7 +29,7 @@ import React, { useEffect, useState } from 'react'
 import { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ChevronDown, FileUser, Pencil } from 'lucide-react'
+import { ChevronDown, FileUser, Pencil } from '@/components/icons'
 import { userTemplateFormDefaultValues, type UserTemplatesFromValueInput } from '@/features/templates/forms/user-template-form'
 
 interface UserTemplatesModalprops {

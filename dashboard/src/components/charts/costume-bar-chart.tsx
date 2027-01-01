@@ -11,7 +11,7 @@ import { Period, type NodeUsageStat, type UserUsageStat, useGetAdminUsageById, u
 import { formatBytes } from '@/utils/formatByte'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState } from './empty-state'
-import { BarChart3, Calendar, Download, Upload } from 'lucide-react'
+import { BarChart3, Calendar, Download, Upload } from '@/components/icons'
 import AdminFilterCombobox from '@/components/common/admin-filter-combobox'
 import TimeSelector, { TRAFFIC_TIME_SELECTOR_SHORTCUTS } from './time-selector'
 import DenseChartAreaHint from './dense-chart-area-hint'

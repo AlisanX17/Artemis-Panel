@@ -191,7 +191,7 @@
   "discussionGroup": "讨论组",
   "github": "GitHub",
   "community": "社区",
-  "supportUs": "支持项目",
+  "supportUs": "支持我们",
   "manageHosts": "管理和控制主机",
   "manageSettings": "管理和控制设置",
   "settings": {
@@ -1951,7 +1951,7 @@
   "monitorServers": "监控您的服务器和用户",
   "manageServers": "控制您的服务器详细信息",
   "nodes.addHostForEveryInbound": "为每个入站请求添加此节点作为新主机",
-  "nodes.addNewArtemisNode": "添加新的 Artemis 节点",
+  "nodes.addNewPasarGuardNode": "添加新的 Artemis 节点",
   "nodes.addNode": "添加节点",
   "nodes.addNodeSuccess": "节点 {{name}} 添加成功",
   "nodes.apply": "编辑节点",
@@ -1969,7 +1969,7 @@
   "nodes.reconnect": "重新连接",
   "nodes.reconnecting": "重连中...",
   "nodes.show-certificate": "如何证书",
-  "nodes.title": "使用 Artemis-Node，您可以通过在不同的服务器上添加不同的节点来提供多节点负载。",
+  "nodes.title": "使用 PasarGuard-Node，您可以通过在不同的服务器上添加不同的节点来提供多节点负载。",
   "nodes.usageCoefficient": "使用系数",
   "on_hold": "在线",
   "duplicate": "复制",
@@ -2440,7 +2440,7 @@
     "rose": "玫瑰",
     "blue": "蓝色",
     "green": "绿色",
-    "violet": "紫罗兰",
+    "violet": "紫色",
     "orange": "橙色",
     "yellow": "黄色",
     "inverse": "反色",
@@ -2535,9 +2535,7 @@
     "pink": "粉色",
     "previewBadge": "实时",
     "previewCard": "次要",
-    "previewMuted": "用量",
-    "crimson": "绯红",
-    "ocean": "海洋"
+    "previewMuted": "用量"
   },
   "coreConfigModal": {
     "addConfig": "添加核心配置",
@@ -4225,5 +4223,37 @@
     "updateCommandLabel": "通过 SSH 连接并运行:",
     "closeBanner": "关闭更新通知",
     "needsUpdate": "需要更新"
+  },
+  "myHosts": {
+    "title": "我的主机名称",
+    "description": "仅为您的账户重命名和排序主机",
+    "masterTab": "面板主机",
+    "hint": "拖动可排序。名称留空则使用面板名称。更改仅影响您的视图和您用户的订阅。",
+    "move": "移动 {{name}}",
+    "displayName": "{{name}} 的显示名称",
+    "save": "保存更改",
+    "saved": "已保存",
+    "saveFailed": "保存失败",
+    "discard": "放弃",
+    "reset": "恢复面板名称和顺序",
+    "resetDone": "已恢复面板名称和顺序",
+    "loadFailed": "无法加载主机。",
+    "retry": "重试",
+    "empty": "您的账户暂无可用主机。"
+  },
+  "pasteInbound": {
+    "button": "粘贴入站",
+    "title": "从 JSON 添加入站",
+    "description": "粘贴单个入站、入站列表或包含 inbounds 的配置。保存前会先校验。",
+    "core": "Xray 核心",
+    "input": "入站 JSON",
+    "checking": "校验中…",
+    "ready": "可以添加",
+    "restart": "添加后重启该核心的节点",
+    "add": "添加到核心",
+    "close": "关闭",
+    "added_other": "已添加 {{count}} 个入站",
+    "nextStep": "已添加。请为其创建主机并加入分组。",
+    "failed": "请求失败，请重试。"
   }
 }

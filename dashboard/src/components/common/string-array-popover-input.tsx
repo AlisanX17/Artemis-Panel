@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
-import { Check, Link2, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Check, Link2, Pencil, Plus, Trash2, X } from '@/components/icons'
 import { useState, type ButtonHTMLAttributes } from 'react'
 import { toast } from 'sonner'
 

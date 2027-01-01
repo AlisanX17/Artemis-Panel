@@ -45,10 +45,10 @@
       "year": "سالانه"
     }
   },
-  "pasarguard": "آرتمیس",
+  "pasarguard": "Artemis",
   "dashboard": "داشبورد",
   "master": "کلی",
-  "dashboardDescription": "داشبورد مدیریت آرتمیس",
+  "dashboardDescription": "داشبورد مدیریت Artemis",
   "default": "پیش‌فرض",
   "unlimited": "نامحدود",
   "active": "فعال",
@@ -68,7 +68,7 @@
   "discussionGroup": "گروه گفتگو",
   "github": "GitHub",
   "community": "جامعه",
-  "supportUs": "حمایت از پروژه",
+  "supportUs": "پشتیبانی از ما",
   "manageHosts": "مدیریت و کنترل هاست‌ها",
   "manageSettings": "مدیریت و کنترل تنظیمات",
   "monitorUsers": "مدیریت کاربران",
@@ -1801,7 +1801,7 @@
   "monitorServers": "نظارت بر سرورها و کاربران شما",
   "manageServers": "کنترل جزئیات سرور شما",
   "nodes.addHostForEveryInbound": "استفاده از این گره به عنوان هاست تمام ورودی‌ها",
-  "nodes.addNewArtemisNode": "افزودن گره آرتمیس",
+  "nodes.addNewPasarGuardNode": "افزودن گره پاسارگارد",
   "nodes.addNode": "افزودن گره",
   "nodes.addNodeSuccess": "گره {{name}} با موفقیت افزوده شد",
   "nodes.apply": "ویرایش گره",
@@ -2394,7 +2394,7 @@
     "color": "رنگ",
     "radius": "شعاع گوشه",
     "zinc": "خاکستری",
-    "rose": "رز",
+    "rose": "صورتی",
     "blue": "آبی",
     "green": "سبز",
     "violet": "بنفش",
@@ -2492,9 +2492,7 @@
     "pink": "صورتی",
     "previewBadge": "زنده",
     "previewCard": "ثانویه",
-    "previewMuted": "مصرف",
-    "crimson": "زرشکی",
-    "ocean": "اقیانوسی"
+    "previewMuted": "مصرف"
   },
   "coreConfigModal": {
     "addConfig": "افزودن پیکربندی هسته",
@@ -3506,7 +3504,7 @@
       "serverSearchPlaceholder": "جستجو بر اساس آدرس، تگ، دامنه، استراتژی…",
       "serverBulkDeleteTitle": "حذف سرورهای DNS انتخاب‌شده",
       "emptyServers": "سرور DNS وجود ندارد",
-      "hostsTitle": "Hostها",
+      "hostsTitle": "Host‌ها",
       "addHost": "افزودن Host",
       "emptyHosts": "نگاشت Host وجود ندارد",
       "dialogAddServer": "افزودن سرور DNS",
@@ -4127,8 +4125,8 @@
   "hosts.filters.enabledHosts": "هاست‌های فعال",
   "hosts.filters.disabledHosts": "هاست‌های غیرفعال",
   "donation": {
-    "title": "حمایت از آرتمیس",
-    "message": "حمایت شما به ما کمک می‌کند تا آرتمیس را بهبود بخشیم و ویژگی‌های بهتری برای همه بسازیم!",
+    "title": "حمایت از Artemis",
+    "message": "حمایت شما به ما کمک می‌کند تا Artemis را بهبود بخشیم و ویژگی‌های بهتری برای همه بسازیم!",
     "donate": "حمایت مالی",
     "starOnGitHub": "ستاره در GitHub"
   },
@@ -4187,5 +4185,38 @@
     "updateCommandLabel": "از طریق SSH متصل شوید و اجرا کنید:",
     "closeBanner": "بستن اعلان به‌روزرسانی",
     "needsUpdate": "نیاز به به‌روزرسانی"
+  },
+  "myHosts": {
+    "title": "نام Host‌های من",
+    "description": "تغییر نام و ترتیب Host‌ها فقط برای حساب خودتان",
+    "masterTab": "Host‌های پنل",
+    "hint": "برای تغییر ترتیب بکشید. اگر نام را خالی بگذارید، نام پنل استفاده می‌شود. تغییرات فقط روی نمای شما و اشتراک کاربران خودتان اعمال می‌شود.",
+    "move": "جابه‌جایی {{name}}",
+    "displayName": "نام نمایشی برای {{name}}",
+    "save": "ذخیره تغییرات",
+    "saved": "تغییرات ذخیره شد",
+    "saveFailed": "تغییرات ذخیره نشد",
+    "discard": "انصراف",
+    "reset": "بازگشت به نام و ترتیب پنل",
+    "resetDone": "نام و ترتیب پنل بازگردانده شد",
+    "loadFailed": "بارگذاری Host‌ها انجام نشد.",
+    "retry": "تلاش دوباره",
+    "empty": "هنوز Hostی برای حساب شما در دسترس نیست."
+  },
+  "pasteInbound": {
+    "button": "Paste کردن Inbound",
+    "title": "افزودن Inbound از JSON",
+    "description": "یک Inbound، فهرستی از Inboundها یا کانفیگی با بخش inbounds را Paste کنید. پیش از ذخیره بررسی می‌شود.",
+    "core": "هسته Xray",
+    "input": "متن JSON",
+    "checking": "در حال بررسی…",
+    "ready": "آماده افزودن",
+    "restart": "پس از افزودن، Nodeهای این هسته ری‌استارت شوند",
+    "add": "افزودن به هسته",
+    "close": "بستن",
+    "added_one": "{{count}} Inbound اضافه شد",
+    "added_other": "{{count}} Inbound اضافه شد",
+    "nextStep": "اضافه شد. برای سرویس‌دهی، برای آن Host بسازید و به یک گروه اضافه‌اش کنید.",
+    "failed": "درخواست ناموفق بود. دوباره تلاش کنید."
   }
 }

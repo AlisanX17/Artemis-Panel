@@ -1,4 +1,4 @@
-import { Apple, Laptop, Monitor, Smartphone, Tv } from 'lucide-react'
+import { Apple, Laptop, Monitor, Smartphone, Tv } from '@/components/icons'
 
 /** Safe HTTP(S) icon URL for app logos (blocks javascript:/data:). */
 export function isValidIconUrl(url: string): boolean {

@@ -2,7 +2,7 @@ import { FC, memo } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { QRCodeCanvas } from 'qrcode.react'
 import { useTranslation } from 'react-i18next'
-import { ScanQrCode } from 'lucide-react'
+import { ScanQrCode } from '@/components/icons'
 import useDirDetection from '@/hooks/use-dir-detection'
 
 interface QRCodeModalProps {

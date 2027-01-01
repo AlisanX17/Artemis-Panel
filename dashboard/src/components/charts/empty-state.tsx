@@ -1,5 +1,5 @@
 import { CardContent } from '@/components/ui/card'
-import { TrendingUp, Database, Wifi, Activity } from 'lucide-react'
+import { TrendingUp, Database, Wifi, Activity } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 interface EmptyStateProps {

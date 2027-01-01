@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Info } from 'lucide-react'
+import { Info } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 /** Info icon + popover copy shared by core-config modal and inbound editor (no label). */

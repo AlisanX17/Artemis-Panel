@@ -12,7 +12,7 @@ import { Switch } from '@/components/ui/switch'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Webhook, Globe, Plus, Trash2, Clock, RotateCw, Target } from 'lucide-react'
+import { Webhook, Globe, Plus, Trash2, Clock, RotateCw, Target } from '@/components/icons'
 import { useSettingsContext } from './_dashboard.settings'
 import { toast } from 'sonner'
 

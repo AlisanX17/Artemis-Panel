@@ -7,7 +7,7 @@ from app.operation import OperatorType
 from app.operation.host import HostOperation
 from app.utils import responses
 
-from .authentication import require_permission
+from .authentication import require_owner, require_permission
 from .dependencies import get_host_list_query
 
 host_operator = HostOperation(operator_type=OperatorType.API)
@@ -40,7 +40,7 @@ async def get_hosts(
 async def create_host(
     new_host: CreateHost,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "create")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """
     create a new host
@@ -55,7 +55,7 @@ async def modify_host(
     host_id: int,
     modified_host: CreateHost,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """
     modify host by **id**
@@ -73,7 +73,7 @@ async def modify_host(
 async def remove_host(
     host_id: int,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """
     remove host by **id**
@@ -86,7 +86,7 @@ async def remove_host(
 async def modify_hosts(
     modified_hosts: list[CreateHost],
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """
     Modify proxy hosts and update the configuration.
@@ -102,7 +102,7 @@ async def modify_hosts(
 async def bulk_delete_hosts(
     bulk_hosts: BulkHostSelection,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """Delete selected hosts by ID."""
     return await host_operator.bulk_remove_hosts(db, bulk_hosts, admin)
@@ -116,7 +116,7 @@ async def bulk_delete_hosts(
 async def bulk_disable_hosts(
     bulk_hosts: BulkHostSelection,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """Disable selected hosts by ID."""
     return await host_operator.bulk_set_hosts_disabled(db, bulk_hosts, admin, is_disabled=True)
@@ -130,7 +130,7 @@ async def bulk_disable_hosts(
 async def bulk_enable_hosts(
     bulk_hosts: BulkHostSelection,
     db: AsyncSession = Depends(get_db),
-    admin: AdminDetails = Depends(require_permission("hosts", "update")),
+    admin: AdminDetails = Depends(require_owner),
 ):
     """Enable selected hosts by ID."""
     return await host_operator.bulk_set_hosts_disabled(db, bulk_hosts, admin, is_disabled=False)

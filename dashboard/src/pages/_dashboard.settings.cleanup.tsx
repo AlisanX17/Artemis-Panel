@@ -31,7 +31,7 @@ import {
   type UsageTable,
 } from '@/service/api'
 import { useDebouncedSearch } from '@/hooks/use-debounced-search'
-import { AlertTriangle, Check, ChevronDown, Database, Eye, Loader2, RotateCcw, Server, Trash2, UserCog, UserRound } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown, Database, Eye, Loader2, RotateCcw, Server, Trash2, UserCog, UserRound } from '@/components/icons'
 import { endOfDay, startOfDay } from 'date-fns'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'

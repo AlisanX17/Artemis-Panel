@@ -8,7 +8,7 @@ import { CustomVariablesPopover, VariablesList } from '@/components/ui/variables
 import useDirDetection from '@/hooks/use-dir-detection'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
-import { Info, Plus, Trash2 } from 'lucide-react'
+import { Info, Plus, Trash2 } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface SubscriptionRuleAdvancedSheetProps {

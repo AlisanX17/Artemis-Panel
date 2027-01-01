@@ -8,7 +8,7 @@ import { SystemResourceStats, Period, NodeStats, NodeRealtimeStats, useGetNodeSt
 import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState } from './empty-state'
 import { Button } from '@/components/ui/button'
-import { Activity, Clock, History, Cpu, MemoryStick } from 'lucide-react'
+import { Activity, Clock, History, Cpu, MemoryStick } from '@/components/icons'
 import { formatOffsetDateTime } from '@/utils/dateTimeParsing'
 import { useTheme } from '@/app/providers/theme-provider'
 import {

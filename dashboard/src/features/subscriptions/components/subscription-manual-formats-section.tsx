@@ -2,7 +2,7 @@ import type { SubscriptionSettingsForm } from './subscription-settings-schema'
 import { WireguardIcon, XrayIcon, SingboxIcon, MihomoIcon } from '@/components/icons/format-icons'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Switch } from '@/components/ui/switch'
-import { Cat, Code, GlobeLock, ListTree } from 'lucide-react'
+import { Cat, Code, GlobeLock, ListTree } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface SubscriptionManualFormatsSectionProps {

@@ -1,5 +1,5 @@
 import { SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar'
-import { type LucideIcon } from 'lucide-react'
+import { type LucideIcon } from '@/components/icons'
 import * as React from 'react'
 import { useTranslation } from 'react-i18next'
 

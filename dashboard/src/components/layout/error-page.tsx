@@ -4,7 +4,7 @@ import { useClipboard } from '@/hooks/use-clipboard'
 import useDirDirection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { getErrorMessage, getErrorStack, getErrorStatus, getSerializableError } from '@/utils/error-utils'
-import { AlertTriangle, ArrowLeft, Check, Copy, LogIn, RefreshCw } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Check, Copy, LogIn, RefreshCw } from '@/components/icons'
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isRouteErrorResponse, useRouteError } from 'react-router'
@@ -88,7 +88,7 @@ export function ErrorPage({ error, componentStack, resetError }: ErrorPageProps)
   }, [copied, copyError, t])
 
   return (
-    <div className="bg-background flex min-h-screen supports-[height:100dvh]:min-h-dvh w-full items-center justify-center px-4 py-8" dir={dir}>
+    <div className="bg-background flex min-h-screen w-full items-center justify-center px-4 py-8" dir={dir}>
       <div className="border-border/70 bg-card text-card-foreground w-full max-w-xl rounded-lg border p-6 shadow-[var(--card-shadow)] sm:p-8">
         <div className={cn('flex items-start gap-4')}>
           <div className="bg-destructive/10 text-destructive flex h-11 w-11 shrink-0 items-center justify-center rounded-md">

@@ -359,7 +359,7 @@ def create_app() -> FastAPI:
     _warn_deprecated_role()
 
     app = FastAPI(
-        title="PasarGuardAPI",
+        title="ArtemisAPI",
         description="Unified GUI Censorship Resistant Solution",
         version=__version__,
         lifespan=lifespan,
@@ -410,7 +410,7 @@ def create_app() -> FastAPI:
 
     _use_route_names_as_operation_ids(app)
 
-    on_startup(lambda: logger.info(f"PasarGuard v{__version__} ({runtime_settings.role.value})"))
+    on_startup(lambda: logger.info(f"Artemis v{__version__} ({runtime_settings.role.value})"))
     on_startup(_log_database_pool_budget)
 
     @app.exception_handler(RequestValidationError)

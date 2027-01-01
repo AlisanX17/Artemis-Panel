@@ -1,6 +1,6 @@
 import { Cell, Pie, PieChart, TooltipProps } from 'recharts'
 import { useTranslation } from 'react-i18next'
-import { Calendar, ChevronLeft, ChevronRight, Users } from 'lucide-react'
+import { Calendar, ChevronLeft, ChevronRight, Users } from '@/components/icons'
 
 import useDirDetection from '@/hooks/use-dir-detection'
 import { Period } from '@/service/api'

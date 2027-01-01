@@ -13,11 +13,13 @@ from app.models.core import (
     CoresSimpleResponse,
     RemoveCoresResponse,
 )
+from app.models.inbound_import import InboundImportReport, InboundImportRequest
 from app.models.node import NodeListQuery
 from app.models.ordering import ReorderRequest
 from app.models.reality_scan import RealityScanRequest, RealityScanResult
 from app.operation import OperatorType
 from app.operation.core import CoreOperation
+from app.operation.inbound_import import InboundImportOperation
 from app.operation.node import NodeOperation
 from app.utils import responses
 
@@ -26,6 +28,7 @@ from .dependencies import get_core_list_query, get_core_simple_list_query
 
 core_operator = CoreOperation(operator_type=OperatorType.API)
 node_operator = NodeOperation(operator_type=OperatorType.API)
+inbound_operator = InboundImportOperation(operator_type=OperatorType.API)
 router = APIRouter(tags=["Core"], prefix="/api/core", responses={401: responses._401, 403: responses._403})
 
 
@@ -102,6 +105,20 @@ async def modify_core_config(
         await node_operator.restart_all_node(db=db, core_id=core_id, admin=admin, stop_first=not result.live_on_nodes)
 
     return result.core
+
+
+@router.post("/{core_id}/inbounds/import", response_model=InboundImportReport)
+async def import_inbounds(
+    core_id: int,
+    request: InboundImportRequest,
+    admin: AdminDetails = Depends(require_permission("cores", "update")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Check pasted inbound JSON and, when ``dry_run`` is false, add it to the Xray core."""
+    report, live_on_nodes = await inbound_operator.import_inbounds(db, core_id, request, admin)
+    if report.applied and request.restart_nodes:
+        await node_operator.restart_all_node(db=db, core_id=core_id, admin=admin, stop_first=not live_on_nodes)
+    return report
 
 
 @router.delete("/{core_id}", status_code=status.HTTP_204_NO_CONTENT)

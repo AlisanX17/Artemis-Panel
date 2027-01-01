@@ -10,7 +10,7 @@ interface LoadingSpinnerProps {
 export function LoadingSpinner({ text = 'loading', size = 'medium', className = '' }: LoadingSpinnerProps) {
   const { t } = useTranslation()
   return (
-    <div className={`flex min-h-screen supports-[height:100dvh]:min-h-dvh flex-col items-center justify-center ${className}`}>
+    <div className={`flex min-h-screen flex-col items-center justify-center ${className}`}>
       <Spinner size={size} />
       {text && <p className="text-muted-foreground mt-4 text-sm">{t(text)}</p>}
     </div>

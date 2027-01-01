@@ -1,8 +1,8 @@
 #!/bin/bash
 
 SERVICE_NAME="pasarguard"
-SERVICE_DESCRIPTION="PasarGuard Service"
-SERVICE_DOCUMENTATION="https://github.com/pasarguard/panel"
+SERVICE_DESCRIPTION="Artemis Panel Service"
+SERVICE_DOCUMENTATION="https://github.com/AlisanX17/Artemis-Panel"
 MAIN_PY_PATH="$PWD/main.py"
 SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
 

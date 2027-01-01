@@ -1,7 +1,7 @@
 import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { type SystemUsersStats, useGetSystemUsersStats } from '@/service/api'
-import { UserCheck, Users } from 'lucide-react'
+import { UserCheck, Users } from '@/components/icons'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card, CardTitle } from '@/components/ui/card'

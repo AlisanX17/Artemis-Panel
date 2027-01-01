@@ -6,7 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
 import { type ProxyHostSecurity, type UserStatus } from '@/service/api'
-import { Filter, RefreshCw, SearchIcon, X } from 'lucide-react'
+import { Filter, RefreshCw, SearchIcon, X } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface HostListFilters {

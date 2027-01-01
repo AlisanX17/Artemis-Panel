@@ -5,7 +5,7 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useGetCoresSimple } from '@/service/api'
-import { Check, ChevronDown, Loader2 } from 'lucide-react'
+import { Check, ChevronDown, Loader2 } from '@/components/icons'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Control, FieldPath, FieldValues, useController } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'

@@ -15,7 +15,7 @@ import { fromBase64Url, serializeCredential } from '@/utils/passkeys'
 import { queryClient } from '@/utils/query-client'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { retrieveRawInitData } from '@telegram-apps/sdk'
-import { ArrowLeft, CircleAlertIcon, KeyRound, LogInIcon, RotateCcw, ShieldCheck, Trash2, UserRoundKey } from 'lucide-react'
+import { ArrowLeft, CircleAlertIcon, KeyRound, LogInIcon, RotateCcw, ShieldCheck, Trash2, UserRoundKey } from '@/components/icons'
 import { FC, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -405,7 +405,7 @@ export const Login: FC = () => {
   }, [])
 
   return (
-    <div className="flex min-h-screen supports-[height:100dvh]:min-h-dvh w-full flex-col justify-between px-6 pb-10 pt-6">
+    <div className="flex min-h-screen w-full flex-col justify-between px-6 pb-10 pt-6">
       <div className="w-full">
         <div className="flex w-full items-center justify-between">
           <Language />
@@ -414,7 +414,7 @@ export const Login: FC = () => {
         <div className="flex w-full items-center justify-center">
               <div className="mt-6 w-full max-w-85">
             <div className="flex flex-col items-center gap-2">
-              <img src={resolvedTheme === 'dark' ? '/statics/favicon/artemis-logo.png' : '/statics/favicon/artemis-logo.png'} alt="Artemis" className="h-20 w-20 object-contain" />
+              <img src={resolvedTheme === 'dark' ? '/statics/favicon/logo.png' : '/statics/favicon/logo-dark.png'} alt="Artemis" className="h-20 w-20 object-contain" />
               <span className="text-2xl font-semibold">{view === 'login' ? t('login.loginYourAccount') : t('setup.ownerAccess', { defaultValue: 'Owner access' })}</span>
               <span className="text-center text-muted-foreground">
                 {view === 'login'

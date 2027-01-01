@@ -20,7 +20,7 @@ import {
 } from '@/utils/chart-period-utils'
 import { getChartRenderFlags } from '@/utils/chart-performance'
 import { formatBytes } from '@/utils/formatByte'
-import { SearchXIcon, TrendingDown, TrendingUp } from 'lucide-react'
+import { SearchXIcon, TrendingDown, TrendingUp } from '@/components/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from 'recharts'

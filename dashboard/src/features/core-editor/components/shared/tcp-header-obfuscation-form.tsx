@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { FormControl, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 interface TcpHeaderObfuscationFormProps {

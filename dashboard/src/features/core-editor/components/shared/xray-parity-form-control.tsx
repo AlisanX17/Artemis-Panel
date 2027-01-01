@@ -12,7 +12,7 @@ import { TcpHeaderObfuscationForm } from '@/features/core-editor/components/shar
 import type { XrayGeneratedFormField } from '@pasarguard/xray-config-kit'
 import { inferParityFieldMode, stringifyJsonFormRecord, TLS_CURVE_PREFERENCE_OPTIONS, type ParityFieldMode } from '@/features/core-editor/kit/xray-parity-value'
 import { cn } from '@/lib/utils'
-import { Plus, Trash2, X } from 'lucide-react'
+import { Plus, Trash2, X } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 

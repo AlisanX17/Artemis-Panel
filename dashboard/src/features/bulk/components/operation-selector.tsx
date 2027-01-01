@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Plus, Minus } from 'lucide-react'
+import { Plus, Minus } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 

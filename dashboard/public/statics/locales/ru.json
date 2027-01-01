@@ -229,7 +229,7 @@
   "discussionGroup": "Группа обсуждений",
   "github": "GitHub",
   "community": "Сообщество",
-  "supportUs": "Поддержать проект",
+  "supportUs": "Поддержать нас",
   "manageHosts": "Управление и контроль хостов",
   "manageSettings": "Управление и контроль настроек",
   "settings": {
@@ -1437,7 +1437,7 @@
   "monitorServers": "Следите за своими серверами и пользователями",
   "manageServers": "Управляйте данными вашего сервера",
   "nodes.addHostForEveryInbound": "Добавить этот узел, как новый хост для каждого inbound",
-  "nodes.addNewArtemisNode": "Добавить новый узел Artemis",
+  "nodes.addNewPasarGuardNode": "Добавить новый узел Artemis",
   "nodes.addNode": "Добавить узел",
   "nodes.addNodeSuccess": "Узел {{name}} успешно добавлен",
   "nodes.apply": "Настройки узла успешно обновлены",
@@ -1456,7 +1456,7 @@
   "nodes.reconnect": "Переподключиться",
   "nodes.reconnecting": "Переподключение...",
   "nodes.show-certificate": "Показать сертификат",
-  "nodes.title": "Используя Artemis-Node, Вы можете масштабировать инфраструктуру, добавляя узлы на разных серверах.",
+  "nodes.title": "Используя PasarGuard-Node, Вы можете масштабировать инфраструктуру, добавляя узлы на разных серверах.",
   "nodes.usageCoefficient": "Коэффициент использования",
   "on_hold": "В ожидании",
   "duplicate": "Дублировать",
@@ -2467,9 +2467,7 @@
     "pink": "Розовый",
     "previewBadge": "Живой",
     "previewCard": "Дополнительная",
-    "previewMuted": "Использование",
-    "crimson": "Багровый",
-    "ocean": "Океан"
+    "previewMuted": "Использование"
   },
   "coreConfigModal": {
     "addConfig": "Добавить конфигурацию ядра",
@@ -4172,5 +4170,40 @@
     "updateCommandLabel": "Выполните через SSH:",
     "closeBanner": "Закрыть уведомление об обновлении",
     "needsUpdate": "Требуется обновление"
+  },
+  "myHosts": {
+    "title": "Мои названия хостов",
+    "description": "Переименование и порядок хостов только для вашей учётной записи",
+    "masterTab": "Хосты панели",
+    "hint": "Перетаскивайте для сортировки. Пустое поле означает название из панели. Изменения действуют только для вас и подписок ваших пользователей.",
+    "move": "Переместить {{name}}",
+    "displayName": "Отображаемое название для {{name}}",
+    "save": "Сохранить",
+    "saved": "Изменения сохранены",
+    "saveFailed": "Изменения не сохранены",
+    "discard": "Отменить",
+    "reset": "Вернуть названия и порядок панели",
+    "resetDone": "Названия и порядок панели восстановлены",
+    "loadFailed": "Не удалось загрузить хосты.",
+    "retry": "Повторить",
+    "empty": "Для вашей учётной записи пока нет хостов."
+  },
+  "pasteInbound": {
+    "button": "Вставить inbound",
+    "title": "Добавить inbound из JSON",
+    "description": "Вставьте inbound, список inbound или конфигурацию с разделом inbounds. Проверка выполняется до сохранения.",
+    "core": "Ядро Xray",
+    "input": "JSON inbound",
+    "checking": "Проверка…",
+    "ready": "Можно добавить",
+    "restart": "Перезапустить узлы этого ядра",
+    "add": "Добавить в ядро",
+    "close": "Закрыть",
+    "added_one": "Добавлен {{count}} inbound",
+    "added_few": "Добавлено {{count}} inbound",
+    "added_many": "Добавлено {{count}} inbound",
+    "added_other": "Добавлено {{count}} inbound",
+    "nextStep": "Добавлено. Создайте хост и добавьте inbound в группу.",
+    "failed": "Запрос не выполнен. Повторите."
   }
 }

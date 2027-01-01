@@ -22,7 +22,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import { ArrowRightFromLine, Filter, Info, Pencil, Plus, Settings2, Tag } from 'lucide-react'
+import { ArrowRightFromLine, Filter, Info, Pencil, Plus, Settings2, Tag } from '@/components/icons'
 
 // ─── Routing helpers ─────────────────────────────────────────────────────────
 

@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import type { CleanupSettings } from '@/service/api'
-import { Activity, AlertTriangle, CalendarClock, ChartNoAxesCombined, Loader2, RotateCcw, Save, Trash2, UserRoundX } from 'lucide-react'
+import { Activity, AlertTriangle, CalendarClock, ChartNoAxesCombined, Loader2, RotateCcw, Save, Trash2, UserRoundX } from '@/components/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

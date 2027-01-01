@@ -1,6 +1,6 @@
 import { Slot } from '@radix-ui/react-slot'
 import { VariantProps, cva } from 'class-variance-authority'
-import { MenuIcon } from 'lucide-react'
+import { MenuIcon } from '@/components/icons'
 import * as React from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -178,7 +178,6 @@ const Sidebar = React.forwardRef<
           ref={mobileContentRef}
           data-sidebar="sidebar"
           data-mobile="true"
-          data-artemis-sidebar-sheet=""
           tabIndex={-1}
           className="bg-sidebar text-sidebar-foreground before:bg-sidebar top-0 h-[100dvh] max-h-[100dvh] w-(--sidebar-width) max-w-[90vw] p-0 outline-none before:absolute before:inset-x-0 before:top-0 before:h-[env(safe-area-inset-top)] before:content-[''] focus:outline-none [&>button]:hidden"
           onOpenAutoFocus={event => {

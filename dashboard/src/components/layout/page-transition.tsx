@@ -139,6 +139,7 @@ export default memo(function PageTransition({ children, isContentTransition = fa
       className={cn('w-full', className)}
       style={{
         opacity,
+        transform: 'translate3d(0, 0, 0)',
         ...(!noMotion && { transition: `opacity ${ms}ms cubic-bezier(0.4, 0, 0.2, 1)` }),
       }}
     >

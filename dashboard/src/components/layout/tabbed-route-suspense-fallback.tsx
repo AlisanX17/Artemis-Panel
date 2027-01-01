@@ -25,7 +25,7 @@ import {
   Share2,
   UserPlus,
   Webhook,
-} from 'lucide-react'
+} from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 

@@ -2,7 +2,7 @@
 
 import { addDays } from 'date-fns'
 import { useState, useEffect, useCallback, ChangeEvent, KeyboardEvent, MouseEvent } from 'react'
-import { Calendar as CalendarIcon, X } from 'lucide-react'
+import { Calendar as CalendarIcon, X } from '@/components/icons'
 import { DateRange } from 'react-day-picker'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'

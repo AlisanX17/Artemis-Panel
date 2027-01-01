@@ -9,7 +9,7 @@ import { useAdmin } from '@/hooks/use-admin'
 import { useClipboard } from '@/hooks/use-clipboard'
 import type { AdminDetails, UserResponse } from '@/service/api'
 import { useGetSystemResourceStats, useGetSystemUsersStats } from '@/service/api'
-import { Bookmark } from 'lucide-react'
+import { Bookmark } from '@/components/icons'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -88,13 +88,13 @@ const Dashboard = () => {
 
   const { data: systemResourceStatsData } = useGetSystemResourceStats({
     query: {
-      refetchInterval: 15_000,
+      refetchInterval: 5000,
     },
   })
 
   const { data: systemUsersStatsData } = useGetSystemUsersStats(systemUsersStatsParams, {
     query: {
-      refetchInterval: 15_000,
+      refetchInterval: 5000,
     },
   })
 
@@ -106,17 +106,7 @@ const Dashboard = () => {
       </div>
 
       <div className="w-full px-3 pt-2 sm:px-4">
-        <div className="artemis-dashboard flex flex-col gap-4 sm:gap-6">
-          <section className="artemis-hero">
-            <img className="artemis-hero__logo" src="/statics/favicon/artemis-logo.png?v=2" alt="Artemis" />
-            <div className="min-w-0">
-              <h2 className="text-2xl font-semibold">Artemis</h2>
-              <p className="text-muted-foreground text-sm">{t('dashboardDescription')}</p>
-            </div>
-            <div className="artemis-hero__sky" aria-hidden="true">
-              <i /><i /><i /><i /><i />
-            </div>
-          </section>
+        <div className="flex flex-col gap-4 sm:gap-6">
           <DashboardStatistics resourceData={systemResourceStatsData} usersData={systemUsersStatsData} />
           {canReadNodeStats && <WorkersHealthCard />}
           <Separator className="my-4" />

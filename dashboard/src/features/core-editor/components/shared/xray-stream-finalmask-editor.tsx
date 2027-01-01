@@ -8,7 +8,7 @@ import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/for
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Plus, Trash2, Copy, SlidersHorizontal, Info } from 'lucide-react'
+import { Plus, Trash2, Copy, SlidersHorizontal, Info } from '@/components/icons'
 import { useEffect, useRef, useState } from 'react'
 import { CodeEditorPanel } from '@/components/common/code-editor-panel'
 import { StringArrayPopoverInput } from '@/components/common/string-array-popover-input'

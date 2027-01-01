@@ -71,7 +71,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { cn } from '@/lib/utils'
-import { ArrowDownToLine, Cable, Gauge, KeyRound, Pencil, Plus, RefreshCw, Shield, SlidersHorizontal } from 'lucide-react'
+import { ArrowDownToLine, Cable, Gauge, KeyRound, Pencil, Plus, RefreshCw, Shield, SlidersHorizontal } from '@/components/icons'
 import { toast } from 'sonner'
 
 // ─── Constants ────────────────────────────────────────────────────────────────

@@ -1,48 +1,33 @@
-# Artemis Panel
+# پنل Artemis
 
-نسخه سفارشی‌سازی‌شده Artemis بر پایه پروژه [PasarGuard](https://github.com/PasarGuard/panel).
+پنل مدیریت پروکسی بر پایه [PasarGuard 5.6.0](https://github.com/PasarGuard/panel) با مجوز AGPL-3.0.
 
-## نصب
+[English](README.md)
 
-نصب‌کننده فعلی برای Ubuntu دارای `apt` طراحی شده است. دستور زیر را با دسترسی root اجرا کنید:
+## قابلیت‌های اضافه‌شده
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/AlisanX17/Artemis-Panel/main/install.sh)
-```
+- **نام و ترتیب Host برای هر ادمین:** فقط روی نمای همان ادمین و اشتراک کاربران خودش اعمال می‌شود و Host اصلی تغییر نمی‌کند.
+- **مدیریت Host فقط برای مالک:** ساخت، ویرایش و حذف Host تنها در اختیار Owner است.
+- **افزودن Inbound با Paste:** در صفحه Cores، ساختار JSON، تگ تکراری و تداخل پورت پیش از ذخیره بررسی می‌شود.
+- هویت بصری، تم و آیکون‌های تازه.
 
-نصب‌کننده پیش‌نیازها را نصب می‌کند، پروژه را در مسیر `/opt/artemis` قرار می‌دهد، داشبورد را می‌سازد، در صورت نیاز اطلاعات ورود مدیر را ایجاد می‌کند، پنل را اجرا می‌کند و سلامت سرویس را بررسی می‌کند.
+## نصب با Docker
 
-**نکته مهم:** نصب‌کننده فعلی برای استقرار آزمایشی است. پنل فقط روی آدرس داخلی `127.0.0.1:18000` اجرا می‌شود و دامنه یا SSL را تنظیم نمی‌کند. برای اتصال از کامپیوتر خود، تونل SSH زیر را برقرار کنید:
-
-```bash
-ssh -L 18000:127.0.0.1:18000 root@YOUR_SERVER_IP
-```
-
-سپس آدرس [http://localhost:18000](http://localhost:18000) را باز کنید.
-
-پس از نصب موفق، نام کاربری و رمز عبور مدیر در ترمینال نمایش داده می‌شود. این اطلاعات را محرمانه نگه دارید.
-
-## دستورات مدیریت
-
-پس از نصب، از دستورات زیر استفاده کنید:
+از اسکریپت نصب یا ایمیج PasarGuard استفاده نکنید؛ آن‌ها Artemis را نصب نمی‌کنند.
 
 ```bash
-bash /opt/artemis/install.sh status
-bash /opt/artemis/install.sh logs
-bash /opt/artemis/install.sh update
-bash /opt/artemis/install.sh uninstall
+git clone https://github.com/AlisanX17/Artemis-Panel.git
+cd Artemis-Panel
+cp .env.example .env    # سپس ویرایش کنید
+(cd dashboard && bun install)
+./build_dashboard.sh    # به bun و Node.js 22.18+ نیاز دارد
+docker compose up -d --build
 ```
 
-حذف پنل، کانتینر Artemis و شبکه اختصاصی آن را حذف می‌کند؛ اما پوشه داده‌ها و فایل تنظیمات در مسیر `/opt/artemis` باقی می‌مانند. پیش از هر تغییری از اطلاعات خود نسخه پشتیبان تهیه کنید.
+## ارتقا از PasarGuard 5.6.0
 
-## مسیر فایل‌ها
+۱. پنل را متوقف کنید و از دیتابیس و `/var/lib/pasarguard` بکاپ بگیرید.
+۲. فایل `.env` را نگه دارید و با این کد دوباره بسازید.
+۳. Migration هنگام اجرا انجام می‌شود و فقط جدول `admin_host_preferences` را اضافه می‌کند.
 
-- مسیر نصب: `/opt/artemis`
-- داده‌های پایدار: `/opt/artemis/data`
-- تنظیمات و اطلاعات ورود: `/opt/artemis/.env.test`
-
-فایل تنظیمات را منتشر نکنید؛ این فایل شامل رمز عبور مدیر و اطلاعات محرمانه است.
-
-## مجوز و پروژه پایه
-
-Artemis بر پایه [PasarGuard](https://github.com/PasarGuard/panel) توسعه داده شده است. کدهای برگرفته از پروژه اصلی تحت مجوز **AGPL-3.0** هستند. اعلان‌های حق نشر و مجوز را حفظ کنید و هنگام تغییر یا انتشار نرم‌افزار، شرایط این مجوز را رعایت کنید.
+برای بازگشت، با کد Artemis دستور `alembic downgrade 1a2b3c4d5e6f` را اجرا کنید.

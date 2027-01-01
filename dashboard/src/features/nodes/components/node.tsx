@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card'
-import { AlertCircle, Link2, Package, Server } from 'lucide-react'
+import { AlertCircle, Link2, Package, Server } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'

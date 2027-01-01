@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card'
-import { Infinity } from 'lucide-react'
+import { Infinity } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { formatBytes } from '@/utils/formatByte'

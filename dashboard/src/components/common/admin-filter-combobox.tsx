@@ -6,7 +6,7 @@ import useDirDetection from '@/hooks/use-dir-detection'
 import { useDebouncedSearch } from '@/hooks/use-debounced-search'
 import { cn } from '@/lib/utils'
 import { type AdminSimple, useGetAdminsSimple } from '@/service/api'
-import { Check, ChevronDown, Loader2, Sigma, UserRound } from 'lucide-react'
+import { Check, ChevronDown, Loader2, Sigma, UserRound } from '@/components/icons'
 import { type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

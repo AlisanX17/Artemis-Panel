@@ -1,6 +1,7 @@
 services:
   pasarguard:
-    image: pasarguard/panel:latest
+    build: .
+    image: artemis-panel:local
     restart: always
     env_file: .env
     network_mode: host

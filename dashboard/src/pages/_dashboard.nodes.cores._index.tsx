@@ -6,9 +6,12 @@ import { useTranslation } from 'react-i18next'
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { LoaderButton } from '@/components/ui/loader-button'
 import { useQueryClient } from '@tanstack/react-query'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle } from '@/components/icons'
 import { useAdmin } from '@/hooks/use-admin'
 import { hasPermission } from '@/utils/rbac'
+import PasteInboundDialog from '@/features/nodes/dialogs/paste-inbound-dialog'
+import { Button } from '@/components/ui/button'
+import { ClipboardPaste } from '@/components/icons'
 import { translateHtml } from '@/utils/html-translation'
 
 export default function CoresIndexPage() {
@@ -22,6 +25,8 @@ export default function CoresIndexPage() {
   const createCoreMutation = useCreateCoreConfig()
   const { t } = useTranslation()
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [pasteOpen, setPasteOpen] = useState(false)
+  const xrayCores = useMemo(() => (coresData?.cores ?? []).filter(core => !core.type || core.type === 'xray'), [coresData?.cores])
   const [coreToDelete, setCoreToDelete] = useState<string | null>(null)
   const [coreIdToDelete, setCoreIdToDelete] = useState<number | null>(null)
 
@@ -143,6 +148,15 @@ export default function CoresIndexPage() {
 
   return (
     <div className="flex flex-col px-4">
+      {canUpdateCores && xrayCores.length > 0 && (
+        <div className="flex justify-end pt-3">
+          <Button variant="outline" size="sm" onClick={() => setPasteOpen(true)}>
+            <ClipboardPaste className="h-4 w-4" />
+            {t('pasteInbound.button')}
+          </Button>
+        </div>
+      )}
+      {pasteOpen && <PasteInboundDialog open onOpenChange={setPasteOpen} cores={xrayCores} />}
       <Cores
         cores={cores}
         onDuplicateCore={canCreateCores ? handleDuplicateCore : undefined}

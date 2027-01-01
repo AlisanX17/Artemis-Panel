@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { CustomVariablesPopover, VariablesPopover } from '@/components/ui/variables-popover'
-import { Clock, ExternalLink, FileCode2, Globe, HelpCircle, History, Link, Megaphone, Shuffle, User } from 'lucide-react'
+import { Clock, ExternalLink, FileCode2, Globe, HelpCircle, History, Link, Megaphone, Shuffle, User } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface SubscriptionGeneralSettingsSectionProps {

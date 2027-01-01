@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card'
 import { SystemResourceStats, SystemUsersStats, NodeRealtimeStats } from '@/service/api'
 import { useTranslation } from 'react-i18next'
-import { Clock3, Cpu, MemoryStick, HardDrive, Database, Upload, Download } from 'lucide-react'
+import { Clock3, Cpu, MemoryStick, HardDrive, Database, Upload, Download } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import useDirDetection from '@/hooks/use-dir-detection'
 import { formatBytes } from '@/utils/formatByte'

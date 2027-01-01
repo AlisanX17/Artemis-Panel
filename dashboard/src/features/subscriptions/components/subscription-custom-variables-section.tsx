@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { CustomVariablesPopover, normalizeCustomVariableKey } from '@/components/ui/variables-popover'
 import { builtInVariableKeys, withCustomVariableDefaults, type SubscriptionFormData, type SubscriptionSettingsForm } from '@/features/subscriptions/components/subscription-settings-schema'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from '@/components/icons'
 import { useTranslation } from 'react-i18next'
 
 export interface SubscriptionCustomVariablesSectionProps {

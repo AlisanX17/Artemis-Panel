@@ -9,7 +9,7 @@ import SystemStatisticsSection from './system-statistics-section'
 import { AllNodesStackedBarChart } from '@/components/charts/all-nodes-stacked-bar-chart'
 import { OutboundUsageChart } from '@/components/charts/outbound-usage-chart'
 import { AreaCostumeChart } from '@/components/charts/area-costume-chart'
-import { BarChart3 } from 'lucide-react'
+import { BarChart3 } from '@/components/icons'
 import { UserCountsChart } from '@/components/charts/user-counts-chart'
 
 interface StatisticsChartsProps {
@@ -42,8 +42,8 @@ export default function StatisticsCharts({ data, usersData, isLoading, error, se
   const { data: nodeStats, isLoading: isLoadingNodeStats } = useRealtimeNodeStats(selectedNodeId || 0, {
     query: {
       enabled: shouldFetchNodeRealtime,
-      refetchInterval: 5_000,
-      staleTime: 3_000,
+      refetchInterval: 1500, // Update every 1.5 seconds for faster realtime updates
+      staleTime: 1000, // Consider data stale after 1 second
     },
   })
 

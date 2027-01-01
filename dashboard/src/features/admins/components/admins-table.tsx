@@ -27,7 +27,7 @@ import { patchAdminInAdminsCache } from '@/utils/adminsCache'
 import { useQueryClient } from '@tanstack/react-query'
 import { BulkActionItem, BulkActionsBar } from '@/features/users/components/bulk-actions-bar'
 import { BulkActionAlertDialog } from '@/features/users/components/bulk-action-alert-dialog'
-import { Power, PowerOff, RefreshCw, Trash2, UserCheck, UserMinus, UserX } from 'lucide-react'
+import { Power, PowerOff, RefreshCw, Trash2, UserCheck, UserMinus, UserX } from '@/components/icons'
 import { hasPermission, hasScopeAll } from '@/utils/rbac'
 import { translateHtml } from '@/utils/html-translation'
 

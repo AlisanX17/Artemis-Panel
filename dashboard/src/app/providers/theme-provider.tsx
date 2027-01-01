@@ -34,7 +34,7 @@ type ThemeProviderState = {
 const initialState: ThemeProviderState = {
   theme: 'system',
   colorTheme: 'default',
-  radius: '0.5rem',
+  radius: '0.75rem',
   customization: DEFAULT_THEME_CUSTOMIZATION,
   resolvedTheme: 'light',
   setTheme: () => null,
@@ -111,7 +111,7 @@ export function ThemeProvider({
   children,
   defaultTheme = 'system',
   defaultColorTheme = 'default',
-  defaultRadius = '0.5rem',
+  defaultRadius = '0.75rem',
   storageKey = 'theme',
   colorStorageKey = 'color-theme',
   radiusStorageKey = 'radius',

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/ui/form'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical, Pencil, ShieldCheck, Star, Trash2 } from 'lucide-react'
+import { GripVertical, Pencil, ShieldCheck, Star, Trash2 } from '@/components/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
